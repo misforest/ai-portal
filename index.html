@@ -106,8 +106,6 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
  <h2>已上線服務</h2>
  <p class="lead">本署自建、可直接使用的三個站點。點「前往」會另開新頁。</p>
  <div class="cards" id="liveC"></div>
- <div class="sub2"><h3>其他本署 AI 專案</h3><span style="color:var(--mute);font-size:14px">試辦或建置中</span></div>
- <div class="cards" id="moreC"></div>
 </div></section>
 
 <style>
@@ -228,7 +226,7 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
 
 <footer style="background:var(--forest);color:#cfe3d4;padding:26px max(5vw,16px);font-size:14px"><div class="in" style="display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between">
  <span><b style="color:#fff">林保署 AI 入口網</b>　農業部林業及自然保育署 資訊科 維護</span>
- <span>「業務應用藍圖」與「其他專案」狀態為規劃示意，以資訊科公告為準。</span>
+ <span>「業務應用藍圖」內容為規劃示意，以資訊科公告為準。</span>
 </div></footer>
 
 <script>
@@ -240,11 +238,6 @@ const LIVE=[
  {t:'智安領航站',u:'https://misforest.github.io/ai-security-news/',d:'AI × 資安一站式資訊站，每天 8:00 自動更新。',i:'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>',f:['資訊新聞：國內外 AI／資安、iThome 專區','資訊課程與 AI／資安職能證照','最新影片、法規查詢','資安通報（資安院、SOC、ACSI）與重要工作提醒'],k:'新聞 資安 課程 證照 影片 法規 通報 SOC'},
  {t:'公務好好用工具箱',u:'https://misforest.github.io/forest-tools',d:'人事、給與、會議常用的試算與小工具，資料只存在本機。',i:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 13h18"/>',f:['日期期間、均俸、年終獎金、退休金試算','休假・國旅卡、健保・勞保','AF 比對、彩球抽籤、面試計時器、QR Code'],k:'退休金 年終 均俸 休假 國旅卡 健保 勞保 抽籤 計時 QR 日期'},
  {t:'憑證管理系統',u:'https://claude.ai/artifact/FzCziXCnB21GQVtxtxxG14',d:'應用系統 SSL 憑證到期、WAF 與 A10 負載平衡總覽。',i:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/>',f:['依月份看憑證到期，依單位／內外部排序','WAF 防護與 A10 設定統計','匯出 CSV、連結 DNS 設定清單'],k:'憑證 SSL 到期 WAF A10 DNS 網域'}];
-const MORE=[
- {t:'民意信箱分案工作台',u:'https://misforest.github.io/civic-dispatch-ai',s:'tr',st:'POC 試辦',d:'去識別化、案件理解、分案建議、回覆擬稿到 SLA 追蹤的 AI 流程。',k:'民意信箱 陳情 分案 回覆 SLA'},
- {t:'鴻海 AI 公文代理人',s:'tr',st:'教育訓練中',d:'公文擬稿、摘要與查找輔助；目前辦理操作教學並蒐集試用回饋。',k:'公文 代理人 擬稿 教育訓練'},
- {t:'雙語即時字幕',s:'pl',st:'建置中',d:'中英語音即時轉文字與翻譯，用於國際會議與記者會。',k:'字幕 翻譯 語音 會議 英文'},
- {t:'新版公務入口網（EIP）',s:'pl',st:'改版設計中',d:'公務入口網依本署官網風格改版，整合各項入口網服務與物品領用。',k:'EIP 公務入口網 物品領用'}];
 const PR=[
  {c:'公文',t:'函稿初稿',p:'你是林業及自然保育署的公文承辦人。請依下列重點，用「主旨、說明、辦法」格式擬一份函稿初稿，語氣正式精簡，主旨不超過 60 字：\n受文者：【機關名稱】\n事由：【要辦的事】\n依據：【法規或來文字號】\n期限：【日期】'},
  {c:'公文',t:'來文摘要與待辦',p:'請閱讀以下來文，用 3 句話摘要重點，再條列：①本署需辦理事項 ②期限 ③可能的承辦組室。\n【貼上已去識別的來文內容】'},
@@ -273,7 +266,6 @@ const LR=[
 
 // 已上線
 $('#liveC').innerHTML=LIVE.map(s=>`<article class="svc main"><div class="top">${ico(s.i)}<span class="tag on">● 已上線</span></div><h3>${s.t}</h3><p style="margin:0">${s.d}</p><ul>${s.f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="go" href="${s.u}" target="_blank" rel="noopener">前往 ${s.t} →</a></article>`).join('');
-$('#moreC').innerHTML=MORE.map(s=>`<article class="svc"><div class="top"><h3>${s.t}</h3><span class="tag ${s.s}">${s.st}</span></div><p style="margin:0;color:var(--mute)">${s.d}</p>${s.u?`<a href="${s.u}" target="_blank" rel="noopener" style="font-weight:700">開啟工作台 →</a>`:''}</article>`).join('');
 
 // 提示詞
 const cats=['全部',...new Set(PR.map(p=>p.c))];let cur='全部';
@@ -302,7 +294,7 @@ $('#lr').innerHTML=LR.map(l=>`<a class="lk" href="${l.u}" target="_blank" rel="n
 $('#nPr').textContent=PR.length;$('#nId').textContent=LANES.reduce((a,l)=>a+l.ids.length,0);
 
 // 搜尋
-const IDX=[...LIVE.map(s=>({t:s.t,d:s.d+' '+s.f.join(' ')+' '+s.k,h:s.u,w:'已上線服務',x:1})),...MORE.map(s=>({t:s.t,d:s.d+' '+s.k,h:s.u||'#live',w:s.st,x:!!s.u})),
+const IDX=[...LIVE.map(s=>({t:s.t,d:s.d+' '+s.f.join(' ')+' '+s.k,h:s.u,w:'已上線服務',x:1})),
  ...PR.map(p=>({t:'範本：'+p.t,d:p.p+' '+p.c+' 提示詞',h:'#prompts',w:'提示詞範本'})),...LANES.flatMap(l=>l.ids.map(([t,d])=>({t,d:d+' '+l.t,h:'#ideas',w:'業務應用藍圖'}))),
  {t:'資料可以丟給 AI 嗎？',d:'個資 機密 去識別 紅綠燈',h:'#check',w:'使用紅綠燈'},...LR.map(l=>({t:l.t,d:l.d+' 課程 學習',h:l.u,w:'學習資源',x:1})),{t:'使用規範與須知',d:'規範 指引 法規 公文 民意信箱',h:'#rules',w:'使用規範'}];
 const search=q=>{q=q.trim();const r=$('#res');if(!q){r.classList.remove('show');return}
