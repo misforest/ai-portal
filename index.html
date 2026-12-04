@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>林保署 AI 入口網</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 機關內部服務入口，親切、清楚、可信賴；同仁一進來就知道 AI 能幫什麼、去哪裡用
    IDEA: 登山口的林道導覽牌——每項 AI 服務是一座站點，已上線的亮燈，規劃中的以虛線標示
@@ -30,14 +30,16 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
 <style>
 .nav{position:sticky;top:0;z-index:9;background:var(--forest);color:#eef6f0;box-shadow:0 1px 0 #0003}
 .nav .in{display:flex;align-items:center;gap:16px;padding:0 max(5vw,16px);max-width:none}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;white-space:nowrap;padding:10px 0;color:#fff;text-decoration:none}
-.brand small{display:block;font-weight:400;font-size:13px;color:#bfd8c6;line-height:1.2}
+.brand{display:flex;align-items:center;gap:12px;white-space:nowrap;padding:10px 0;color:#fff;text-decoration:none}
+.brand .emb{width:46px;height:46px;flex:none;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.18)}.brand .emb img{width:72%;height:auto;display:block}
+.brand small{display:block;font-size:13px;opacity:.85;letter-spacing:.02em;line-height:1.3}.brand b{display:block;font:900 22px/1.15 "Noto Serif TC",serif}
+@media(max-width:600px){.brand{gap:10px}.brand .emb{width:38px;height:38px}.brand b{font-size:19px}.brand small{font-size:12px}}
 .links{display:flex;gap:2px;overflow-x:auto;margin-left:auto}
 .links a{flex:none;color:#e3f0e6;text-decoration:none;padding:16px 10px;border-bottom:3px solid transparent;font-size:15px}.links a:hover{border-color:var(--sun);color:#fff}
 @media(max-width:820px){.nav .in{flex-wrap:wrap;gap:0}.links{margin-left:0;width:100%}.links a{padding:10px}}
 </style>
 <nav class="nav"><div class="in">
- <a class="brand" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#1f6b3d" stroke="#f0b14a" stroke-width="1.5"/><path d="M17 6l7 10h-4l5 7h-6v5h-4v-5H9l5-7h-4z" fill="#e8f5ec"/></svg><span>林保署 AI 入口網<small>農業部林業及自然保育署</small></span></a>
+ <a class="brand" href="#top"><span class="emb"><img src="data:image/png;base64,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" alt="農業部林業及自然保育署署徽" width="33" height="32"></span><span><small>農業部林業及自然保育署</small><b>林保署 AI 入口網</b></span></a>
  <div class="links"><a href="#live">已上線服務</a><a href="#prompts">提示詞範本</a><a href="#ideas">應用產生器</a><a href="#check">使用紅綠燈</a><a href="#learn">學習資源</a><a href="#rules">使用規範</a><a href="#propose">我要提案</a></div>
 </div></nav>
 
@@ -60,8 +62,8 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
   <div>
    <h1>林保署同仁的 AI 起點</h1>
    <p>工具、新聞、課程、提示詞與使用規範都在這裡。先搜尋，或直接從下方的站點出發。</p>
-   <form class="sbox" id="sform" role="search"><input id="q" type="search" placeholder="例如：退休金、提示詞、憑證、資安通報…" aria-label="搜尋入口網"><button>搜尋</button></form>
-   <div class="quick" id="quick"><button>造林</button><button>質詢</button><button>新聞</button><button>公文</button><button>會議紀錄</button><button>憑證</button><button>課程</button><button>影像辨識</button></div>
+   <form class="sbox" id="sform" role="search"><input id="q" type="search" placeholder="例如：退休金、提示詞、造林、資安通報…" aria-label="搜尋入口網"><button>搜尋</button></form>
+   <div class="quick" id="quick"><button>造林</button><button>質詢</button><button>新聞</button><button>公文</button><button>會議紀錄</button><button>退休金</button><button>課程</button><button>影像辨識</button></div>
   </div>
   <div class="scene" aria-hidden="true"><svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMax slice">
    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d6a3c"/><stop offset="1" stop-color="#14532d"/></linearGradient>
@@ -76,13 +78,13 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
    <g font-size="15" font-weight="700" fill="#fff" font-family="Noto Sans TC,sans-serif">
     <g transform="translate(130 352)"><circle r="12" fill="#f0b14a"/><circle r="20" fill="none" stroke="#f0b14a" opacity=".5"/><text x="-26" y="-26">智安領航站</text></g>
     <g transform="translate(232 296)"><circle r="12" fill="#f0b14a"/><circle r="20" fill="none" stroke="#f0b14a" opacity=".5"/><text x="-40" y="-26">公務好好用工具箱</text></g>
-    <g transform="translate(388 264)"><circle r="12" fill="#f0b14a"/><circle r="20" fill="none" stroke="#f0b14a" opacity=".5"/><text x="-34" y="-26">憑證管理系統</text></g>
+    <g transform="translate(388 264)"><circle r="12" fill="#f0b14a"/><circle r="20" fill="none" stroke="#f0b14a" opacity=".5"/><text x="-34" y="-26">業務 AI 小幫手</text></g>
     <g transform="translate(540 214)"><circle r="11" fill="none" stroke="#f3e2b8" stroke-width="3" stroke-dasharray="4 4"/><text x="-50" y="-24" fill="#cfe3d4">業務 AI（規劃中）</text></g>
    </g>
   </svg></div>
  </div>
 </div>
-<div class="stat"><div><b id="nLive">6</b><span>已上線服務</span></div><div><b id="nPr">0</b><span>提示詞範本</span></div><div><b id="nId">0</b><span>AI 應用構想</span></div></div>
+<div class="stat"><div><b id="nLive">5</b><span>已上線服務</span></div><div><b id="nPr">0</b><span>提示詞範本</span></div><div><b id="nId">0</b><span>AI 應用構想</span></div></div>
 </header>
 
 <style>
@@ -280,8 +282,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const ico=p=>`<span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2f7d4b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
 const LIVE=[
  {t:'智安領航站',u:'https://misforest.github.io/ai-security-news/',d:'AI × 資安一站式資訊站，每天 8:00 自動更新。',i:'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>',f:['資訊新聞：國內外 AI／資安、iThome 專區','資訊課程與 AI／資安職能證照','最新影片、法規查詢','資安通報（資安院、SOC、ACSI）與重要工作提醒'],k:'新聞 資安 課程 證照 影片 法規 通報 SOC'},
- {t:'公務好好用工具箱',u:'https://misforest.github.io/forest-tools',d:'人事、給與、會議常用的試算與小工具，資料只存在本機。',i:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 13h18"/>',f:['日期期間、均俸、年終獎金、退休金試算','休假・國旅卡、健保・勞保','AF 比對、彩球抽籤、面試計時器、QR Code'],k:'退休金 年終 均俸 休假 國旅卡 健保 勞保 抽籤 計時 QR 日期'},
- {t:'憑證管理系統',u:'https://claude.ai/artifact/FzCziXCnB21GQVtxtxxG14',d:'應用系統 SSL 憑證到期、WAF 與 A10 負載平衡總覽。',i:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/>',f:['依月份看憑證到期，依單位／內外部排序','WAF 防護與 A10 設定統計','匯出 CSV、連結 DNS 設定清單'],k:'憑證 SSL 到期 WAF A10 DNS 網域'}];
+ {t:'公務好好用工具箱',u:'https://misforest.github.io/forest-tools',d:'人事、給與、會議常用的試算與小工具，資料只存在本機。',i:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 13h18"/>',f:['日期期間、均俸、年終獎金、退休金試算','休假・國旅卡、健保・勞保','AF 比對、彩球抽籤、面試計時器、QR Code'],k:'退休金 年終 均俸 休假 國旅卡 健保 勞保 抽籤 計時 QR 日期'}];
 const BOTS=[
  {t:'野生動物輸出入案件預檢助理',u:'https://chat.maiagent.ai/web-chats/b8ce88bc-d6f7-4d83-840f-7c2b16a2179d',d:'送件前先預檢野生動物活體、產製品及標本輸出入案件，減少補件往返。',k:'野生動物 輸出入 輸入 輸出 標本 產製品 活體 預檢 保育 申請'},
  {t:'獎勵輔導造林 AI 小幫手',u:'https://chat.maiagent.ai/web-chats/1bd08202-2e40-41db-8e93-a39f7f4830d3',d:'解答獎勵輔導造林相關業務問題，協助承辦與民眾查詢。',k:'造林 獎勵 輔導 獎勵金 植樹 林地'},
@@ -412,7 +413,7 @@ const IDX=[...LIVE.map(s=>({t:s.t,d:s.d+' '+s.f.join(' ')+' '+s.k,h:s.u,w:'已�
  {t:'資料可以丟給 AI 嗎？',d:'個資 機密 去識別 紅綠燈',h:'#check',w:'使用紅綠燈'},...LR.map(l=>({t:l.t,d:l.d+' 課程 學習',h:l.u,w:'學習資源',x:1})),{t:'使用規範與須知',d:'規範 指引 法規 公文 民意信箱',h:'#rules',w:'使用規範'}];
 const search=q=>{q=q.trim();const r=$('#res');if(!q){r.classList.remove('show');return}
  const ws=q.toLowerCase().split(/\s+/),hit=IDX.filter(o=>ws.every(w=>(o.t+o.d).toLowerCase().includes(w)));
- $('#resT').textContent=hit.length?`「${q}」找到 ${hit.length} 筆`:`「${q}」沒有符合的項目，試試「新聞」「公文」「憑證」`;
+ $('#resT').textContent=hit.length?`「${q}」找到 ${hit.length} 筆`:`「${q}」沒有符合的項目，試試「新聞」「公文」「造林」`;
  $('#resL').innerHTML=hit.map(o=>`<li><a href="${esc(o.h)}"${o.x?' target="_blank" rel="noopener"':''}><b>${esc(o.t)}</b><small>${esc(o.w)}</small></a></li>`).join('');
  r.classList.add('show');r.scrollIntoView({block:'start'})};
 $('#sform').addEventListener('submit',e=>{e.preventDefault();search($('#q').value)});
