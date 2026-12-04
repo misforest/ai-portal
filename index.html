@@ -38,7 +38,7 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
 </style>
 <nav class="nav"><div class="in">
  <a class="brand" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#1f6b3d" stroke="#f0b14a" stroke-width="1.5"/><path d="M17 6l7 10h-4l5 7h-6v5h-4v-5H9l5-7h-4z" fill="#e8f5ec"/></svg><span>林保署 AI 入口網<small>農業部林業及自然保育署</small></span></a>
- <div class="links"><a href="#live">已上線服務</a><a href="#prompts">提示詞範本</a><a href="#ideas">業務應用藍圖</a><a href="#check">使用紅綠燈</a><a href="#learn">學習資源</a><a href="#rules">使用規範</a><a href="#propose">我要提案</a></div>
+ <div class="links"><a href="#live">已上線服務</a><a href="#prompts">提示詞範本</a><a href="#ideas">應用產生器</a><a href="#check">使用紅綠燈</a><a href="#learn">學習資源</a><a href="#rules">使用規範</a><a href="#propose">我要提案</a></div>
 </div></nav>
 
 <style>
@@ -82,7 +82,7 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
   </svg></div>
  </div>
 </div>
-<div class="stat"><div><b id="nLive">6</b><span>已上線服務</span></div><div><b id="nPr">0</b><span>提示詞範本</span></div><div><b id="nId">0</b><span>業務應用發想</span></div></div>
+<div class="stat"><div><b id="nLive">6</b><span>已上線服務</span></div><div><b id="nPr">0</b><span>提示詞範本</span></div><div><b id="nId">0</b><span>AI 應用構想</span></div></div>
 </header>
 
 <style>
@@ -127,17 +127,59 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
 </div></section>
 
 <style>
-.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px}
-.lane{border-top:4px solid var(--moss);background:var(--card);border-radius:0 0 12px 12px;padding:16px;border-inline:1px solid var(--line);border-bottom:1px solid var(--line)}
-.lane h3{display:flex;justify-content:space-between;align-items:baseline}.lane h3 small{font-size:13px;color:var(--mute);font-weight:400}
-.idea{padding:12px 0;border-bottom:1px solid var(--line)}.idea:last-child{border:0}
-.idea b{display:block}.idea p{margin:4px 0 6px;color:var(--mute);font-size:15px}
-.idea .m{display:flex;gap:6px;flex-wrap:wrap}
+.gen{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start}
+.qs{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:18px;position:sticky;top:80px}
+.qs h3{font-size:16px;display:flex;gap:8px;align-items:baseline}.qs h3 small{font-weight:400;color:var(--mute);font-size:13px}
+.qs h3 b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--forest);color:#fff;font-size:13px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:4px 13px;min-height:40px;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--moss);border-color:var(--moss);color:#fff;font-weight:700}
+.gbtn{min-height:52px;border:0;border-radius:12px;background:var(--sun);color:#3a2600;font-weight:900;font-size:17px}
+.gbtn:disabled{opacity:.5;cursor:not-allowed}
+.presets{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;color:var(--mute)}
+.presets button{border:0;background:none;color:var(--moss);text-decoration:underline;padding:4px 2px;min-height:36px;font-size:14px}
+.out{min-height:320px}
+.empty{border:2px dashed var(--line);border-radius:14px;padding:40px 24px;text-align:center;color:var(--mute);display:grid;gap:10px;place-items:center}
+.think{display:grid;gap:10px;padding:28px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.think .bar{height:8px;border-radius:99px;background:var(--leaf);overflow:hidden}.think .bar i{display:block;height:100%;width:0;background:var(--moss);animation:grow 1.1s ease-out forwards}
+@keyframes grow{to{width:100%}}
+.sum{background:var(--forest);color:#eef6f0;border-radius:14px;padding:16px 20px;margin-bottom:14px}.sum b{color:var(--sun)}
+.rec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px;display:grid;gap:10px;animation:up .35s ease-out both}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+.rh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+.rk{width:36px;height:36px;border-radius:10px;background:var(--leaf);color:var(--moss);display:grid;place-items:center;font-weight:900}
+.rec:first-of-type .rk{background:var(--sun);color:#3a2600}
+.mt{text-align:right;white-space:nowrap}.mt b{font-size:22px;font-weight:900;color:var(--moss)}.mt small{display:block;font-size:12px;color:var(--mute)}
+.mbar{height:6px;border-radius:99px;background:var(--leaf)}.mbar i{display:block;height:100%;border-radius:99px;background:var(--moss)}
+.why{font-size:14px;color:var(--mute)}.why span{color:var(--ink);font-weight:500}
+.kv{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 10px;font-size:15px;margin:0}.kv dt{color:var(--mute)}.kv dd{margin:0}
+.rec details summary{cursor:pointer;font-weight:700;color:var(--moss);min-height:36px;display:flex;align-items:center}
+.rec ol{margin:6px 0 0;padding-left:1.3em}.rec ol li{margin:3px 0}
+.ra{display:flex;flex-wrap:wrap;gap:8px}
+.ra button,.ra a{min-height:40px;border-radius:9px;padding:0 14px;font-weight:700;display:inline-flex;align-items:center;text-decoration:none;font-size:15px}
+.ra .p1{background:var(--forest);color:#fff;border:0}.ra .p2{border:1px solid var(--moss);color:var(--moss);background:var(--card)}
+.allx{margin-top:22px}.allx summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.allg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px;margin-top:8px}
+.allg div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}.allg ul{margin:6px 0 0;padding-left:1.1em;font-size:15px;color:var(--mute)}
+@media(max-width:900px){.gen{grid-template-columns:1fr}.qs{position:static}}
+@media(max-width:600px){.kv{grid-template-columns:1fr}.kv dt{margin-top:4px}}
 </style>
 <section class="band" id="ideas"><div class="in">
- <h2>林業業務 AI 應用藍圖</h2>
- <p class="lead">依本署四大業務整理可導入 AI 的方向，供各組室評估提案。以下皆為發想，尚未建置；「難易」為初步估計。</p>
- <div class="lanes" id="lanes"></div>
+ <h2>林業業務 AI 應用產生器</h2>
+ <p class="lead">選擇你的業務、遇到的問題與手邊資料，系統會從本署 AI 應用構想庫比對出最適合的項目，附上做法、所需資料與起步步驟，可直接帶入提案。</p>
+ <div class="gen">
+  <div class="qs" id="qs">
+   <div><h3><b>1</b>業務領域<small>單選</small></h3><div class="chips" data-g="a" data-one="1"></div></div>
+   <div><h3><b>2</b>想解決的問題<small>可複選</small></h3><div class="chips" data-g="p"></div></div>
+   <div><h3><b>3</b>手邊有的資料<small>可複選</small></h3><div class="chips" data-g="d"></div></div>
+   <div><h3><b>4</b>推動節奏<small>單選</small></h3><div class="chips" data-g="s" data-one="1"></div></div>
+   <button class="gbtn" id="gbtn" disabled>產生建議應用</button>
+   <div class="presets">試試看：<button data-pre="0">自動相機照片太多</button><button data-pre="1">造林案件諮詢量大</button><button data-pre="2">颱風後崩塌巡查</button></div>
+  </div>
+  <div class="out" id="out" aria-live="polite"><div class="empty"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--leaf)"/><path d="M32 14l11 16h-6l8 12H19l8-12h-6z" fill="var(--moss)"/><rect x="30" y="42" width="4" height="8" fill="var(--moss)"/></svg><b style="color:var(--ink)">先完成左邊的選項</b>至少選一個業務領域或問題，就能產生建議。</div></div>
+ </div>
+ <details class="allx"><summary id="allS">瀏覽全部構想</summary><div class="allg" id="allg"></div></details>
+ <p style="font-size:13px;color:var(--mute);margin:14px 0 0">構想庫內容為規劃示意，尚未建置；「難易」與「效益」為初步估計，實際以可行性評估為準。</p>
 </div></section>
 
 <style>
@@ -216,7 +258,7 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
  <div class="pf">
   <form id="pform">
    <label>提案單位<input id="pu" placeholder="例如：森林保護組"></label>
-   <label>業務類別<select id="pc"><option>森林經營</option><option>自然保育</option><option>森林遊憩</option><option>行政效率</option><option>其他</option></select></label>
+   <label>業務類別<select id="pc"><option>森林經營</option><option>自然保育</option><option>森林遊憩</option><option>行政效率</option><option>林地防災</option><option>林產與社區</option><option>其他</option></select></label>
    <label>想解決的問題<textarea id="pp" placeholder="現在怎麼做、花多少時間、痛點在哪裡"></textarea></label>
    <label>希望 AI 幫忙做什麼<textarea id="pw" placeholder="例如：自動辨識自動相機照片中的物種並統計"></textarea></label>
    <button class="btn">複製提案內容</button>
@@ -228,7 +270,7 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
 
 <footer style="background:var(--forest);color:#cfe3d4;padding:26px max(5vw,16px);font-size:14px"><div class="in" style="display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between">
  <span><b style="color:#fff">林保署 AI 入口網</b>　農業部林業及自然保育署 資訊科 維護</span>
- <span>「業務應用藍圖」內容為規劃示意，以資訊科公告為準。</span>
+ <span>「AI 應用產生器」構想庫內容為規劃示意，以資訊科公告為準。</span>
 </div></footer>
 
 <script>
@@ -254,11 +296,36 @@ const PR=[
  {c:'法規',t:'條文白話說明',p:'請用白話解釋以下條文，說明：適用對象、要做什麼、違反的後果。最後提醒我要回全國法規資料庫確認最新版本。\n【貼上條文全文】'},
  {c:'資訊',t:'Excel 公式',p:'我的 Excel 表 A 欄是【系統名稱】，B 欄是【憑證到期日】。請寫一個公式在 C 欄顯示距今天數，30 天內顯示「即將到期」，並解釋公式每一段。'},
  {c:'資訊',t:'資安通報判讀',p:'以下是一則漏洞通報，請說明：影響哪些產品與版本、嚴重程度、是否已遭利用、建議的修補步驟，最後列出我該向哪些系統管理者確認。\n【貼上通報內容】'}];
-const LANES=[
- {t:'森林經營',ids:[['衛星影像變異偵測','比對前後期衛星影像，自動標出疑似盜伐、崩塌與違規開發，優先派員查證。','中'],['森林火災風險預報','結合氣象、植被乾燥度與歷史火點，每日產出高風險林班地圖。','中'],['林木病蟲害辨識','巡山員拍照即可初判褐根病等常見病害，並回報座標。','易']]},
- {t:'自然保育',ids:[['自動相機物種辨識','自動篩除空拍、辨識物種並統計出現頻度，節省人工判讀時間。','易'],['路殺與救傷通報辨識','民眾上傳照片後由 AI 初判物種與保育等級，加速分派。','易'],['鳥類鳴聲監測','錄音設備加聲紋辨識，長期監測棲地物種變化。','難']]},
- {t:'森林遊憩',ids:[['步道與遊樂區客服機器人','回答開放時間、交通、入園申請與步道路況。','易'],['遊客量預測','依假日、天氣與歷史資料預測人潮，調度人力與發布分流訊息。','中'],['多語導覽','解說牌內容自動翻譯並產生語音導覽。','易']]},
- {t:'行政效率',ids:[['法規與內規問答','以本署法規、函釋、作業要點建立知識庫，回答附來源出處。','中'],['民意信箱智慧分案','延伸既有 POC，擴大到各分署案件。','中'],['採購文件檢核','檢查招標文件缺漏項目與常見錯誤，產出檢核表。','中']]}];
+const AREA={fm:'森林經營',cv:'自然保育',rc:'森林遊憩',dp:'林地防災',cm:'林產與社區',ad:'行政效率'};
+const PAIN={img:'大量照片影像要判讀',pat:'現場巡查耗人力',qa:'民眾或同仁詢問量大',doc:'文書撰寫彙整耗時',law:'案件審查與法規查詢繁瑣',fc:'需要預測或提前預警',scat:'資料分散難以分析',lang:'多語或無障礙需求'};
+const DATA={ph:'現場照片',sat:'衛星／空拍／光達',txt:'公文、法規、文件',tab:'表單與統計表',snd:'感測器或錄音',gis:'地圖圖資',faq:'問答或客服紀錄'};
+const SPEED={q:'先求快速見效',l:'可投入中長期'};
+const LIB=[
+ {t:'衛星影像變異偵測',a:['fm','dp'],p:['img','pat'],d:['sat','gis'],lv:'中',how:'比對前後期衛星影像，自動標出疑似盜伐、崩塌與違規開發的位置，依面積排序派員查證。',gain:'巡查從「全面走」變成「重點查」',st:['選一個分署轄區試辦，取得近兩期影像','與現有查報案件比對，校正誤報','產出每月變異點清單交巡山員']},
+ {t:'林木病蟲害拍照初判',a:['fm'],p:['img','pat'],d:['ph'],lv:'易',how:'巡山員用手機拍攝樹幹、葉片，AI 初判褐根病等常見病蟲害並記錄座標。',gain:'早期發現、減少專家往返',st:['蒐集已確診案例照片建立樣本','以既有影像辨識服務做初步測試','與樹木醫或試驗所確認判讀準確度']},
+ {t:'森林火災風險預報',a:['fm','dp'],p:['fc'],d:['tab','gis','snd'],lv:'中',how:'結合氣象、植被乾燥度與歷年火點，每日產出高風險林班地圖與警示。',gain:'旱季提早佈署人力與宣導',st:['整理近十年火災紀錄與位置','串接氣象署開放資料','先以規則模型試算，再評估機器學習']},
+ {t:'光達樹冠與蓄積量估算',a:['fm','cm'],p:['pat','scat'],d:['sat','gis'],lv:'難',how:'以空載光達資料估算樹高、樹冠與蓄積量，補足森林資源調查。',gain:'調查成本下降、更新週期縮短',st:['盤點既有光達與樣區資料','選一區與地面樣區比對','評估全國推廣的運算需求']},
+ {t:'自動相機物種辨識',a:['cv'],p:['img','scat'],d:['ph'],lv:'易',how:'自動篩除無動物的空拍照片，辨識物種並統計出現頻度與時段。',gain:'判讀時間大幅減少',st:['整理一季已標註的相機照片','試用開源物種辨識模型比對準確度','建立人工複核與統計報表流程']},
+ {t:'路殺與救傷通報辨識',a:['cv'],p:['img','qa'],d:['ph','faq'],lv:'易',how:'民眾上傳照片後由 AI 初判物種與保育等級，自動分派給轄區與救傷單位。',gain:'通報處理更快、分派更準',st:['盤點現有通報管道與欄位','建立常見物種照片樣本','試辦一個縣市的自動分派']},
+ {t:'野生動物輸出入案件預檢',a:['cv','ad'],p:['law','qa'],d:['txt','faq'],lv:'易',how:'送件前由 AI 檢查文件是否齊備、物種是否屬管制，減少補件。',gain:'補件往返減少',st:['已上線，可直接使用','蒐集承辦常見補件原因回饋優化','評估串接申辦系統'],live:'https://chat.maiagent.ai/web-chats/b8ce88bc-d6f7-4d83-840f-7c2b16a2179d'},
+ {t:'鳥類與蛙類鳴聲監測',a:['cv'],p:['pat','scat'],d:['snd'],lv:'難',how:'在棲地設置錄音設備，以聲紋辨識長期監測物種組成變化。',gain:'長期、低干擾的監測資料',st:['選定代表性棲地放置錄音器','以既有聲紋資料庫測試辨識','與學術單位合作建立在地模型']},
+ {t:'外來入侵種影像通報',a:['cv','fm'],p:['img','pat'],d:['ph','gis'],lv:'易',how:'民眾或同仁拍照即可辨識常見入侵植物與動物，標上地圖追蹤擴散。',gain:'及早移除、掌握分布',st:['列出優先管理的入侵種清單','準備辨識樣本並測試','開放志工試用通報']},
+ {t:'步道與遊樂區客服機器人',a:['rc'],p:['qa'],d:['faq','txt'],lv:'易',how:'回答開放時間、交通、入園申請與步道路況，夜間與假日也能即時回覆。',gain:'電話量下降、遊客滿意度提升',st:['整理各遊樂區常見問題','以 MaiAgent 建立知識庫','掛在官網與 LINE 試營運']},
+ {t:'遊客量預測與分流',a:['rc'],p:['fc','scat'],d:['tab'],lv:'中',how:'依假日、天氣與歷史入園數預測人潮，提前調度人力與發布分流訊息。',gain:'尖峰壅塞減少',st:['彙整三年以上入園統計','加入天氣與連假變數試算','於熱門遊樂區試辦預報']},
+ {t:'多語與語音導覽',a:['rc'],p:['lang'],d:['txt'],lv:'易',how:'解說牌內容自動翻譯成多國語言並產生語音，掃 QR Code 即可收聽。',gain:'國際遊客與視障者友善',st:['挑選一條步道的解說內容','AI 翻譯後請專人校對','以 QR Code 上線測試']},
+ {t:'步道路況影像回報',a:['rc','dp'],p:['img','pat'],d:['ph','gis'],lv:'中',how:'巡查員或登山客上傳照片，AI 判斷倒木、坍方、橋梁損壞並排定處理優先序。',gain:'封閉與修復決策更快',st:['定義路況異常類別','蒐集歷年災損照片','與步道管理系統串接']},
+ {t:'颱風豪雨後崩塌快篩',a:['dp','fm'],p:['img','fc','pat'],d:['sat','gis'],lv:'中',how:'災後自動比對影像找出新崩塌地，疊合林道、步道與保全對象排序。',gain:'災後勘查與通報更快',st:['建立災前基準影像','以近期颱風事件回測','納入防災應變作業程序']},
+ {t:'土石流與坡地預警整合',a:['dp'],p:['fc','scat'],d:['snd','gis','tab'],lv:'難',how:'整合雨量、監測站與地形資料，預警林道及工程周邊坡地風險。',gain:'提早封閉道路、保護人員',st:['盤點現有監測設備與資料','與相關單位交換資料','建立門檻值與通知機制']},
+ {t:'獎勵輔導造林諮詢',a:['cm','fm','ad'],p:['qa','law'],d:['txt','faq'],lv:'易',how:'回答造林獎勵資格、申請流程與獎勵金規定，協助承辦與民眾查詢。',gain:'重複諮詢減少',st:['已上線，可直接使用','蒐集民眾常見問題持續擴充','加入各分署聯絡窗口'],live:'https://chat.maiagent.ai/web-chats/1bd08202-2e40-41db-8e93-a39f7f4830d3'},
+ {t:'林產品產銷與價格分析',a:['cm'],p:['fc','scat'],d:['tab'],lv:'中',how:'分析國產材與林下經濟產品的產量、價格趨勢，協助輔導決策。',gain:'輔導資源投放更精準',st:['整理國產材交易與產量資料','建立趨勢儀表板','評估價格預測模型']},
+ {t:'里山社區計畫撰寫助手',a:['cm'],p:['doc'],d:['txt'],lv:'易',how:'協助社區與承辦整理計畫書、成果報告的架構與文字。',gain:'計畫撰寫時間縮短',st:['整理優良計畫書範本','建立提示詞範本','辦理社區說明與試用']},
+ {t:'立委質詢資料整理',a:['ad'],p:['doc','scat'],d:['txt'],lv:'易',how:'彙整歷次質詢、答詢與相關統計，快速產出答詢參考資料。',gain:'準備時間縮短',st:['已上線，可直接使用','補充歷年答詢資料','建立業務單位回饋機制'],live:'https://chat.maiagent.ai/web-chats/f1ea313d-1781-4de6-a8e5-d3e12b90ddca'},
+ {t:'法規與內規問答',a:['ad'],p:['law','qa'],d:['txt'],lv:'中',how:'以本署相關法規、函釋、作業要點建立知識庫，回答時附上條號與出處。',gain:'查詢時間縮短、解釋更一致',st:['盤點常用法規與函釋','建立知識庫並標註版本日期','由法制人員抽查回答品質']},
+ {t:'民意信箱智慧分案',a:['ad'],p:['qa','doc','law'],d:['txt','faq'],lv:'中',how:'去識別後由 AI 理解案情、建議承辦單位並擬回覆草稿，最後人工核定。',gain:'分案與回覆時效提升',st:['延伸既有 POC 案例','擴大到各分署案件測試','訂定信心門檻與人工複核規則']},
+ {t:'公文與會議紀錄助手',a:['ad'],p:['doc'],d:['txt'],lv:'易',how:'協助擬稿、摘要來文、整理會議紀錄與追蹤待辦事項。',gain:'例行文書時間縮短',st:['參加 AI 公文代理人教育訓練','使用本站提示詞範本','蒐集同仁回饋調整範本']},
+ {t:'採購文件檢核',a:['ad'],p:['law','doc'],d:['txt'],lv:'中',how:'檢查招標文件缺漏項目、前後不一致與常見錯誤，產出檢核表。',gain:'退件與爭議減少',st:['整理常見缺失清單','以過去案件回測','由採購人員確認檢核項目']},
+ {t:'業務統計自然語言查詢',a:['ad','fm','rc'],p:['scat','doc'],d:['tab'],lv:'中',how:'用中文問問題，AI 轉成查詢並產出統計表與圖表，免寫 SQL。',gain:'長官臨時要數字也能即時回覆',st:['挑選一個資料庫建立欄位說明','測試常見統計問題','設定唯讀權限與稽核']}];
+const PRESETS=[{a:'cv',p:['img','scat'],d:['ph'],s:'q'},{a:'cm',p:['qa','law'],d:['faq','txt'],s:'q'},{a:'dp',p:['img','pat','fc'],d:['sat','gis'],s:'l'}];
 const OPTS=[
  ['g','公開資訊（官網新聞、已公告法規、公開資料集）'],['g','自己撰寫、不含個資的文字或程式'],
  ['y','內部一般公文或簽稿（非密件）'],['y','已去識別化的民眾陳情內容'],['y','系統架構、IP、網域等內部技術資訊'],
@@ -286,8 +353,45 @@ const copy=async(txt,btn,ok)=>{try{await navigator.clipboard.writeText(txt);if(b
 $('#pgrid').addEventListener('click',e=>{const b=e.target.closest('.cp');if(b)copy(PR[b.dataset.i].p,b,'已複製 ✓').then(r=>{if(!r)b.textContent='請手動選取複製'})});
 
 // 藍圖
-const lv={易:'tr',中:'',難:'pl'};
-$('#lanes').innerHTML=LANES.map(l=>`<div class="lane"><h3>${l.t}<small>${l.ids.length} 項</small></h3>${l.ids.map(([t,d,h])=>`<div class="idea"><b>${t}</b><p>${d}</p><div class="m"><span class="tag pl">規劃中</span><span class="tag ${lv[h]}">難易：${h}</span></div></div>`).join('')}</div>`).join('');
+// 應用產生器
+const G={a:AREA,p:PAIN,d:DATA,s:SPEED};const SK='forestAiPortal.gen';
+let sel={a:'',p:[],d:[],s:'q'};try{Object.assign(sel,JSON.parse(localStorage.getItem(SK)||'{}'))}catch(e){}
+const drawQ=()=>{document.querySelectorAll('#qs .chips').forEach(c=>{const g=c.dataset.g;c.innerHTML=Object.entries(G[g]).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${c.dataset.one?sel[g]===k:sel[g].includes(k)}">${v}</button>`).join('')});$('#gbtn').disabled=!(sel.a||sel.p.length)};
+drawQ();
+$('#qs').addEventListener('click',e=>{const b=e.target.closest('.chips button');if(!b)return;const c=b.parentNode,g=c.dataset.g,k=b.dataset.k;
+ if(c.dataset.one)sel[g]=sel[g]===k&&g!=='s'?'':k;else sel[g]=sel[g].includes(k)?sel[g].filter(x=>x!==k):[...sel[g],k];
+ try{localStorage.setItem(SK,JSON.stringify(sel))}catch(e){}drawQ()});
+const rank=()=>{const out=LIB.map(o=>{let sc=0,mx=0,why=[];
+  mx+=4;if(sel.a){if(o.a[0]===sel.a){sc+=4;why.push(AREA[sel.a])}else if(o.a.includes(sel.a)){sc+=2.5;why.push(AREA[sel.a])}}else sc+=1;
+  mx+=Math.max(1,sel.p.length)*3;const mp=sel.p.filter(x=>o.p.includes(x));sc+=mp.length*3;why.push(...mp.map(x=>PAIN[x]));
+  mx+=Math.max(1,sel.d.length)*1.5;const md=sel.d.filter(x=>o.d.includes(x));sc+=md.length*1.5;why.push(...md.map(x=>DATA[x]));
+  const bonus=sel.s==='q'?{易:2,中:.5,難:-1.5}[o.lv]:{易:.5,中:1.5,難:2}[o.lv];mx+=2;sc+=bonus;if(o.live)sc+=.5;
+  return{o,sc,pct:Math.max(5,Math.min(99,Math.round(sc/mx*100))),why,md,miss:o.d.filter(x=>!sel.d.includes(x))}}).filter(r=>r.sc>2).sort((x,y)=>y.sc-x.sc);
+ return out.slice(0,5)};
+const lvc={易:'tr',中:'',難:'pl'};
+const card=(r,i)=>{const o=r.o;return `<article class="rec" style="animation-delay:${i*80}ms"><div class="rh"><span class="rk">${i+1}</span><div><h3>${o.t}</h3><div class="ra" style="gap:6px;margin-top:6px">${o.live?'<span class="tag on">● 已上線</span>':'<span class="tag pl">規劃中</span>'}<span class="tag ${lvc[o.lv]}">難易：${o.lv}</span>${o.a.map(a=>`<span class="tag">${AREA[a]}</span>`).join('')}</div></div><div class="mt"><b>${r.pct}%</b><small>契合度</small></div></div>
+ <div class="mbar"><i style="width:${r.pct}%"></i></div>
+ ${r.why.length?`<div class="why">符合你選的：<span>${r.why.join('、')}</span></div>`:''}
+ <dl class="kv"><dt>怎麼做</dt><dd>${o.how}</dd><dt>需要資料</dt><dd>${o.d.map(x=>DATA[x]).join('、')}${r.miss.length&&sel.d.length&&!o.live?`<span style="color:var(--amb);font-size:14px">（還需準備：${r.miss.map(x=>DATA[x]).join('、')}）</span>`:''}</dd><dt>預期效益</dt><dd>${o.gain}</dd></dl>
+ <details${i===0?' open':''}><summary>建議起步三步驟</summary><ol>${o.st.map(s=>`<li>${s}</li>`).join('')}</ol></details>
+ <div class="ra">${o.live?`<a class="p1" href="${o.live}" target="_blank" rel="noopener">立即使用 →</a>`:`<button class="p1" data-use="${LIB.indexOf(o)}">帶入提案</button>`}<button class="p2" data-cp="${LIB.indexOf(o)}">複製說明</button></div></article>`};
+const txtOf=o=>`【AI 應用構想】${o.t}\n怎麼做：${o.how}\n需要資料：${o.d.map(x=>DATA[x]).join('、')}\n預期效益：${o.gain}\n起步步驟：\n${o.st.map((s,i)=>`${i+1}. ${s}`).join('\n')}`;
+let busy=0;
+$('#gbtn').addEventListener('click',()=>{if(busy)return;busy=1;const out=$('#out');
+ out.innerHTML=`<div class="think"><b>正在比對 ${LIB.length} 項 AI 應用構想…</b><div class="bar"><i></i></div><span style="color:var(--mute);font-size:14px">依業務領域、問題、資料與推動節奏計算契合度</span></div>`;
+ const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ setTimeout(()=>{busy=0;const rs=rank();
+  const ctx=[sel.a&&AREA[sel.a],...sel.p.map(x=>PAIN[x])].filter(Boolean).join('、');
+  out.innerHTML=rs.length?`<div class="sum">針對<b>${ctx}</b>，找到 <b>${rs.length}</b> 項建議應用${rs.some(r=>r.o.live)?'，其中有已上線服務可以馬上試用':''}。節奏：${SPEED[sel.s]}。</div>`+rs.map(card).join(''):`<div class="empty"><b style="color:var(--ink)">沒有夠契合的構想</b>試著多選幾個問題，或把你的想法直接寫進「我要提案」。</div>`;
+  out.scrollIntoView({block:'nearest'})},rm?0:1100)});
+$('#out').addEventListener('click',e=>{const u=e.target.closest('[data-use]'),c=e.target.closest('[data-cp]');
+ if(u){const o=LIB[u.dataset.use];const cat=AREA[sel.a]||AREA[o.a[0]];const pc=$('#pc');if([...pc.options].some(x=>x.text===cat))pc.value=cat;else pc.value='其他';
+  $('#pp').value=sel.p.map(x=>PAIN[x]).join('、')||o.gain;$('#pw').value=`${o.t}：${o.how}`;['pc','pp','pw'].forEach(id=>$('#'+id).dispatchEvent(new Event('input')));$('#propose').scrollIntoView();$('#pu').focus()}
+ if(c){navigator.clipboard.writeText(txtOf(LIB[c.dataset.cp])).then(()=>{c.textContent='已複製 ✓'},()=>{c.textContent='無法自動複製'})}});
+$('#qs .presets').addEventListener('click',e=>{const b=e.target.closest('[data-pre]');if(!b)return;const p=PRESETS[b.dataset.pre];sel={a:p.a,p:[...p.p],d:[...p.d],s:p.s};drawQ();$('#gbtn').click()});
+const byA=Object.keys(AREA).map(a=>[a,LIB.filter(o=>o.a[0]===a)]);
+$('#allS').textContent=`瀏覽全部 ${LIB.length} 項構想`;
+$('#allg').innerHTML=byA.map(([a,l])=>`<div><b>${AREA[a]}</b><ul>${l.map(o=>`<li>${o.t}${o.live?'（已上線）':''}</li>`).join('')}</ul></div>`).join('');
 
 // 紅綠燈
 $('#opts').innerHTML=OPTS.map(([l,t],i)=>`<label><input type="checkbox" data-l="${l}" id="o${i}"><span>${t}</span></label>`).join('');
@@ -300,11 +404,11 @@ $('#opts').addEventListener('change',()=>{const s=[...document.querySelectorAll(
 // 學習
 $('#path').innerHTML=PATH.map(([a,b],i)=>`<div><b>${i+1}. ${a}</b><span>${b}</span></div>`).join('');
 $('#lr').innerHTML=LR.map(l=>`<a class="lk" href="${l.u}" target="_blank" rel="noopener"><b>${l.t}</b><span>${l.d}</span><small>開啟 →</small></a>`).join('');
-$('#nPr').textContent=PR.length;$('#nId').textContent=LANES.reduce((a,l)=>a+l.ids.length,0);
+$('#nPr').textContent=PR.length;$('#nId').textContent=LIB.length;
 
 // 搜尋
 const IDX=[...LIVE.map(s=>({t:s.t,d:s.d+' '+s.f.join(' ')+' '+s.k,h:s.u,w:'已上線服務',x:1})),...BOTS.map(s=>({t:s.t,d:s.d+' '+s.k+' 小幫手 機器人 AI',h:s.u,w:'業務 AI 小幫手',x:1})),
- ...PR.map(p=>({t:'範本：'+p.t,d:p.p+' '+p.c+' 提示詞',h:'#prompts',w:'提示詞範本'})),...LANES.flatMap(l=>l.ids.map(([t,d])=>({t,d:d+' '+l.t,h:'#ideas',w:'業務應用藍圖'}))),
+ ...PR.map(p=>({t:'範本：'+p.t,d:p.p+' '+p.c+' 提示詞',h:'#prompts',w:'提示詞範本'})),...LIB.map(o=>({t:o.t,d:o.how+' '+o.a.map(a=>AREA[a]).join(' '),h:o.live||'#ideas',w:o.live?'業務 AI 小幫手':'AI 應用產生器',x:!!o.live})),
  {t:'資料可以丟給 AI 嗎？',d:'個資 機密 去識別 紅綠燈',h:'#check',w:'使用紅綠燈'},...LR.map(l=>({t:l.t,d:l.d+' 課程 學習',h:l.u,w:'學習資源',x:1})),{t:'使用規範與須知',d:'規範 指引 法規 公文 民意信箱',h:'#rules',w:'使用規範'}];
 const search=q=>{q=q.trim();const r=$('#res');if(!q){r.classList.remove('show');return}
  const ws=q.toLowerCase().split(/\s+/),hit=IDX.filter(o=>ws.every(w=>(o.t+o.d).toLowerCase().includes(w)));
