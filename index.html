@@ -61,7 +61,7 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
    <h1>林保署同仁的 AI 起點</h1>
    <p>工具、新聞、課程、提示詞與使用規範都在這裡。先搜尋，或直接從下方的站點出發。</p>
    <form class="sbox" id="sform" role="search"><input id="q" type="search" placeholder="例如：退休金、提示詞、憑證、資安通報…" aria-label="搜尋入口網"><button>搜尋</button></form>
-   <div class="quick" id="quick"><button>新聞</button><button>公文</button><button>會議紀錄</button><button>憑證</button><button>課程</button><button>影像辨識</button></div>
+   <div class="quick" id="quick"><button>造林</button><button>質詢</button><button>新聞</button><button>公文</button><button>會議紀錄</button><button>憑證</button><button>課程</button><button>影像辨識</button></div>
   </div>
   <div class="scene" aria-hidden="true"><svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMax slice">
    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d6a3c"/><stop offset="1" stop-color="#14532d"/></linearGradient>
@@ -82,7 +82,7 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
   </svg></div>
  </div>
 </div>
-<div class="stat"><div><b id="nLive">3</b><span>已上線服務</span></div><div><b id="nPr">0</b><span>提示詞範本</span></div><div><b id="nId">0</b><span>業務應用發想</span></div></div>
+<div class="stat"><div><b id="nLive">6</b><span>已上線服務</span></div><div><b id="nPr">0</b><span>提示詞範本</span></div><div><b id="nId">0</b><span>業務應用發想</span></div></div>
 </header>
 
 <style>
@@ -104,8 +104,10 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
 </style>
 <section class="band" id="live"><div class="in">
  <h2>已上線服務</h2>
- <p class="lead">本署自建、可直接使用的三個站點。點「前往」會另開新頁。</p>
+ <p class="lead">本署自建、可直接使用的站點與業務 AI 小幫手。點「前往」會另開新頁。</p>
  <div class="cards" id="liveC"></div>
+ <div class="sub2"><h3>業務 AI 小幫手</h3><span style="color:var(--mute);font-size:14px">MaiAgent 對話機器人，點選即可開始提問</span></div>
+ <div class="cards" id="botC"></div>
 </div></section>
 
 <style>
@@ -238,6 +240,10 @@ const LIVE=[
  {t:'智安領航站',u:'https://misforest.github.io/ai-security-news/',d:'AI × 資安一站式資訊站，每天 8:00 自動更新。',i:'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>',f:['資訊新聞：國內外 AI／資安、iThome 專區','資訊課程與 AI／資安職能證照','最新影片、法規查詢','資安通報（資安院、SOC、ACSI）與重要工作提醒'],k:'新聞 資安 課程 證照 影片 法規 通報 SOC'},
  {t:'公務好好用工具箱',u:'https://misforest.github.io/forest-tools',d:'人事、給與、會議常用的試算與小工具，資料只存在本機。',i:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 13h18"/>',f:['日期期間、均俸、年終獎金、退休金試算','休假・國旅卡、健保・勞保','AF 比對、彩球抽籤、面試計時器、QR Code'],k:'退休金 年終 均俸 休假 國旅卡 健保 勞保 抽籤 計時 QR 日期'},
  {t:'憑證管理系統',u:'https://claude.ai/artifact/FzCziXCnB21GQVtxtxxG14',d:'應用系統 SSL 憑證到期、WAF 與 A10 負載平衡總覽。',i:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/>',f:['依月份看憑證到期，依單位／內外部排序','WAF 防護與 A10 設定統計','匯出 CSV、連結 DNS 設定清單'],k:'憑證 SSL 到期 WAF A10 DNS 網域'}];
+const BOTS=[
+ {t:'野生動物輸出入案件預檢助理',u:'https://chat.maiagent.ai/web-chats/b8ce88bc-d6f7-4d83-840f-7c2b16a2179d',d:'送件前先預檢野生動物活體、產製品及標本輸出入案件，減少補件往返。',k:'野生動物 輸出入 輸入 輸出 標本 產製品 活體 預檢 保育 申請'},
+ {t:'獎勵輔導造林 AI 小幫手',u:'https://chat.maiagent.ai/web-chats/1bd08202-2e40-41db-8e93-a39f7f4830d3',d:'解答獎勵輔導造林相關業務問題，協助承辦與民眾查詢。',k:'造林 獎勵 輔導 獎勵金 植樹 林地'},
+ {t:'立委質詢 AI 小幫手',u:'https://chat.maiagent.ai/web-chats/f1ea313d-1781-4de6-a8e5-d3e12b90ddca',d:'協助整理立法委員質詢相關資料，準備答詢內容。',k:'立委 質詢 立法院 答詢 國會'}];
 const PR=[
  {c:'公文',t:'函稿初稿',p:'你是林業及自然保育署的公文承辦人。請依下列重點，用「主旨、說明、辦法」格式擬一份函稿初稿，語氣正式精簡，主旨不超過 60 字：\n受文者：【機關名稱】\n事由：【要辦的事】\n依據：【法規或來文字號】\n期限：【日期】'},
  {c:'公文',t:'來文摘要與待辦',p:'請閱讀以下來文，用 3 句話摘要重點，再條列：①本署需辦理事項 ②期限 ③可能的承辦組室。\n【貼上已去識別的來文內容】'},
@@ -267,6 +273,9 @@ const LR=[
 // 已上線
 $('#liveC').innerHTML=LIVE.map(s=>`<article class="svc main"><div class="top">${ico(s.i)}<span class="tag on">● 已上線</span></div><h3>${s.t}</h3><p style="margin:0">${s.d}</p><ul>${s.f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="go" href="${s.u}" target="_blank" rel="noopener">前往 ${s.t} →</a></article>`).join('');
 
+const BI='<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>';
+$('#botC').innerHTML=BOTS.map(s=>`<article class="svc main"><div class="top">${ico(BI)}<span class="tag on">● 已上線</span></div><h3>${s.t}</h3><p style="margin:0">${s.d}</p><a class="go" href="${s.u}" target="_blank" rel="noopener">開始對話 →</a></article>`).join('');
+$('#nLive').textContent=LIVE.length+BOTS.length;
 // 提示詞
 const cats=['全部',...new Set(PR.map(p=>p.c))];let cur='全部';
 const drawP=()=>{$('#ptabs').innerHTML=cats.map(c=>`<button aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join('');
@@ -294,7 +303,7 @@ $('#lr').innerHTML=LR.map(l=>`<a class="lk" href="${l.u}" target="_blank" rel="n
 $('#nPr').textContent=PR.length;$('#nId').textContent=LANES.reduce((a,l)=>a+l.ids.length,0);
 
 // 搜尋
-const IDX=[...LIVE.map(s=>({t:s.t,d:s.d+' '+s.f.join(' ')+' '+s.k,h:s.u,w:'已上線服務',x:1})),
+const IDX=[...LIVE.map(s=>({t:s.t,d:s.d+' '+s.f.join(' ')+' '+s.k,h:s.u,w:'已上線服務',x:1})),...BOTS.map(s=>({t:s.t,d:s.d+' '+s.k+' 小幫手 機器人 AI',h:s.u,w:'業務 AI 小幫手',x:1})),
  ...PR.map(p=>({t:'範本：'+p.t,d:p.p+' '+p.c+' 提示詞',h:'#prompts',w:'提示詞範本'})),...LANES.flatMap(l=>l.ids.map(([t,d])=>({t,d:d+' '+l.t,h:'#ideas',w:'業務應用藍圖'}))),
  {t:'資料可以丟給 AI 嗎？',d:'個資 機密 去識別 紅綠燈',h:'#check',w:'使用紅綠燈'},...LR.map(l=>({t:l.t,d:l.d+' 課程 學習',h:l.u,w:'學習資源',x:1})),{t:'使用規範與須知',d:'規範 指引 法規 公文 民意信箱',h:'#rules',w:'使用規範'}];
 const search=q=>{q=q.trim();const r=$('#res');if(!q){r.classList.remove('show');return}
