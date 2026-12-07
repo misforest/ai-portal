@@ -321,12 +321,21 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
 .cf{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
 .pend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:10px;margin-top:8px}
 .pend div{background:var(--card);border:1px dashed var(--amb);border-radius:10px;padding:12px 14px;font-size:15px}.pend small{display:block;color:var(--mute)}
+.sys2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;align-items:start;margin-top:8px}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cmp div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px}.cmp b{display:block;margin-bottom:4px}.cmp span{color:var(--mute)}
+.flow{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;font-size:14px}.flow li{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 12px}.flow li b{color:var(--moss)}
+.scn{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px}
+.scn .hd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}
+.rg{display:grid;gap:8px}.rg div{font-size:14px}.rg b{display:block;margin-bottom:4px;font-size:14px}.rg .chips2{display:flex;flex-wrap:wrap;gap:4px}
+.chips2 span{font-size:13px;border-radius:6px;padding:1px 7px;background:var(--bg);color:var(--mute);border:1px solid var(--line)}
+.okv{display:inline-block;font-weight:900;color:var(--grn);background:light-dark(#dcefe2,#1c3a26);border-radius:8px;padding:2px 10px}
+@media(max-width:900px){.sys2,.cmp{grid-template-columns:1fr}}
 @media(max-width:900px){.rk-two{grid-template-columns:1fr}}
 @media(max-width:600px){.rk-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.rk-kpi b{font-size:26px}.tl{grid-template-columns:1fr;border-top:0;border-left:3px solid var(--moss);margin-left:7px}.tl li{padding:0 0 16px 18px}.tl li::before{top:2px;left:-9px}}
 </style>
 <section class="band rk-band" id="risk" data-v="risk"><div class="in">
  <h2>AI 風險評估</h2>
- <p class="lead">依《人工智慧基本法》第 19 條，政府使用 AI 執行業務或提供服務，應先做風險評估，並訂定內控管理機制。這裡整理「政府人工智慧應用風險評估檢核表」與「農業部及所屬機關（構）人工智慧應用內控管理要點」的應配合事項，以及本署目前的辦理情形。</p>
+ <p class="lead">依《人工智慧基本法》第 19 條，政府使用 AI 執行業務或提供服務，應先做風險評估，並訂定內控管理機制。這裡整理「政府人工智慧應用風險評估檢核表」與「農業部及所屬機關（構）人工智慧應用內控管理要點」的應配合事項，以及本署目前的辦理情形；並收錄本署在數位部「AI 風險管理措施檢核系統」登錄的所管產業 AI 風險情境。</p>
  <div class="rk-law"><span><b>法源</b>　AI 基本法第 19 條（115.1.14 公布）</span><span><b>部頒要點</b>　農業部 115.10.29 農資字第 1150152732 號函</span><span><b>本署轉知</b>　115.11.13 林企字第 1152228328 號函</span><span><b>錄案執行</b>　保育企劃組資訊管理科</span></div>
 
  <div class="rk-kpi" id="rkKpi"></div>
@@ -340,6 +349,7 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
   <li class="done"><time>115.10.27</time><span>本署彙整「全署 AI 應用委外（補助）專案清冊」13 案</span><small>已辦理</small></li>
   <li class="done"><time>115.10.29</time><span>農業部訂定內控管理要點，即日生效</span></li>
   <li class="done"><time>115.11.13</time><span>本署函轉要點，配合事項由資訊管理科錄案執行</span><small>已辦理</small></li>
+  <li class="done"><time>115.11.24</time><span>於數位部 AI 風險管理措施檢核系統登錄所管產業 AI 風險情境（第 16 條）</span><small>已辦理</small></li>
   <li class="now"><time>116.01.14</time><span>期限：依業務性質訂定使用規範或內控機制（公布後 1 年）</span><small>持續辦理</small></li>
  </ol>
 
@@ -390,6 +400,25 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
  <div class="sub2"><h3>專案清冊中尚待確認檢核表的案件</h3><span style="color:var(--mute);font-size:14px">依 115.10.27 專案清冊比對</span></div>
  <p style="margin:0;color:var(--mute);font-size:15px">下列案件在本次檢核資料中未見風險評估檢核表。請業管單位確認是否已填報；尚未填報者，依要點第六點在規劃或建置前補填。生成式 AI 對外服務（如智慧客服）通常需特別注意 3.2 透明標示。</p>
  <div class="pend" id="pend"></div>
+
+ <div class="sub2" id="risk-industry"><h3>所管產業 AI 風險情境（AI 基本法第 16 條）</h3><span style="color:var(--mute);font-size:14px">數位部 AI 風險管理措施檢核系統</span></div>
+ <div class="sys2">
+  <div>
+   <div class="cmp">
+    <div><b>政府自用 AI（第 19 條）</b><span>本署自己開發、委外或採購的 AI 系統，填「政府人工智慧應用風險評估檢核表」，就是上方的 11 案。</span></div>
+    <div><b>所管產業 AI（第 16 條）</b><span>本署以目的事業主管機關身分，盤點所管產業（造林及林產經營業）的 AI 應用情境，登錄到數位部檢核系統。</span></div>
+   </div>
+   <p style="margin:14px 0 0;font-size:15px">檢核系統依「人工智慧風險分類框架」分五個步驟：</p>
+   <ol class="flow"><li><b>1</b> 盤點應用情境</li><li><b>2</b> 識別風險（20 項）</li><li><b>3</b> 評估風險</li><li><b>4</b> 應對風險</li><li><b>5</b> 綜合判定：是否為高風險 AI 應用</li></ol>
+   <p style="margin:14px 0 0;font-size:15px;color:var(--mute)">本署辦理情形：115.11.24 依農業部資訊司通知開通帳號並登錄情境；簽會森林產業組後奉核。目前所管廠商的造林及伐採多以人工作業，可能運用 AI 的部分為伐採後的原木材積辨識，經識別尚無重大風險。</p>
+   <p style="margin:10px 0 0;font-size:15px"><a href="https://ai-risk-check.moda.gov.tw/" target="_blank" rel="noopener">前往 AI 風險管理措施檢核系統 →</a><span style="color:var(--mute);font-size:14px">（需先開通帳號）</span></p>
+  </div>
+  <div class="scn">
+   <div class="hd"><div><span class="tag tr">造林及林產經營業</span><h3 style="margin-top:6px">造材後整堆原木智慧辨識材積</h3></div><div style="text-align:right"><span class="okv">非高風險</span><div style="font-size:13px;color:var(--mute);margin-top:4px">v1 已提交｜115.11.24</div></div></div>
+   <dl class="kv"><dt>情境</dt><dd>現場檢尺人員在造材後的原木堆置現場，用行動裝置拍攝整堆原木，以 AI 影像辨識自動偵測原木材積。</dd><dt>AI 技術</dt><dd>AI 影像辨識</dd><dt>利害關係人</dt><dd>造林廠商、政府機關</dd><dt>判定理由</dt><dd>只用來輔助材積辨識，協助檢尺、材積調查、放行查驗及林產物管理，沒有危害性。</dd></dl>
+   <div class="rg" id="rg"></div>
+  </div>
+ </div>
 </div></section>
 
 <style>
@@ -584,6 +613,8 @@ $('#caseB').innerHTML=CASES.map(c=>`<tr><td><b>${c.t}</b></td><td>${c.u}</td><td
 $('#pend').innerHTML=PEND.map(([t,u,k,s])=>`<div><b>${t}</b><small>${u}｜${k} AI｜${s}</small></div>`).join('');
 const RK={done:CASES.length,ab:CASES.filter(c=>c.lv==='甲'||c.lv==='乙').length,c:CASES.filter(c=>c.lv==='丙').length,none:CASES.filter(c=>c.lv==='無').length,pend:PEND.length};
 $('#rkKpi').innerHTML=[[RK.done,'已完成風險評估'],[RK.ab,'甲類、乙類'],[RK.c,'丙類（3.1、3.2 均已落實）'],[RK.none,'無顯著風險'],[RK.pend,'清冊中待確認檢核表']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+const RISK20=[['A 技術設計','AI系統的安全漏洞與攻擊、缺乏透明性或可解釋性、AI行為偏離人類意圖與社會價值、AI具有危險的能力、影響隱私與違反個資法規、侵害智慧財產權疑慮、不公平的歧視或偏見、錯誤或誤導訊息'],['B 部署與人機互動','過度依賴與不安全使用、喪失人類自主性、生成違法內容、詐欺與深偽技術濫用、用於網路攻擊、AI自主代理之授權外行為'],['C 社會結構與環境','企業及國家間競爭秩序失衡、權力集中與利益分配不公平、不平等加劇及就業品質下降、人類創作價值受損、環境傷害、認知作戰與資訊主權']];
+$('#rg').innerHTML='<b style="font-size:15px">識別風險 20 項：全部為「否」</b>'+RISK20.map(([g,s])=>`<div><b>${g}</b><div class="chips2">${s.split('、').map((x,i)=>`<span>${g[0]}${i+1} ${x}</span>`).join('')}</div></div>`).join('');
 const MX={非常嚴重:{高:'甲',中:'甲',低:'乙'},嚴重:{高:'甲',中:'乙',低:'丙'},一般:{高:'乙',中:'丙',低:'丙'}};
 const MEAS=[['3.1','人類監督保留：保留人為介入與最終覆核，不得完全由 AI 自動裁決'],['3.2','透明標示：於顯著處標示「本內容由人工智慧輔助／生成」'],['3.3','明確警語：明確標示注意事項或警語'],['3.4','建立救濟機制：提供申訴管道、決策解釋與權益救濟流程'],['3.5','強化防護：在採購契約或規格中加重資安、資料治理與防範偏見要求']];
 const rsel={s:'',p:''};
@@ -615,7 +646,7 @@ addEventListener('hashchange',route);route();
 // 搜尋
 const IDX=[...LIVE.map(s=>({t:s.t,d:s.d+' '+s.f.join(' ')+' '+s.k,h:s.u,w:'已上線服務',x:1})),...BOTS.map(s=>({t:s.t,d:s.d+' '+s.k+' 小幫手 機器人 AI',h:s.u,w:'業務 AI 小幫手',x:1})),
  ...PR.map(p=>({t:'範本：'+p.t,d:p.p+' '+p.c+' 提示詞',h:'#prompts',w:'提示詞範本'})),...LIB.map(o=>({t:o.t,d:o.how+' '+o.a.map(a=>AREA[a]).join(' '),h:o.live||'#ideas',w:o.live?'業務 AI 小幫手':'AI 應用產生器',x:!!o.live})),
- {t:'資料可以丟給 AI 嗎？',d:'個資 機密 去識別 紅綠燈',h:'#check',w:'使用紅綠燈'},...LR.map(l=>({t:l.t,d:l.d+' 課程 學習',h:l.u,w:'學習資源',x:1})),...CASES.map(c=>({t:c.t,d:c.u+' 風險評估 '+(c.lv==='無'?'無顯著風險':c.lv+'類'),h:'#risk-list',w:'AI 風險評估'})),{t:'AI 風險評估',d:'風險評估 檢核表 內控 內控管理要點 AI基本法 第19條 甲類 乙類 丙類 人類監督 透明標示 救濟 年度評估',h:'#risk',w:'AI 風險評估'},{t:'使用規範與須知',d:'規範 指引 法規 公文 民意信箱',h:'#rules',w:'使用規範'}];
+ {t:'資料可以丟給 AI 嗎？',d:'個資 機密 去識別 紅綠燈',h:'#check',w:'使用紅綠燈'},...LR.map(l=>({t:l.t,d:l.d+' 課程 學習',h:l.u,w:'學習資源',x:1})),...CASES.map(c=>({t:c.t,d:c.u+' 風險評估 '+(c.lv==='無'?'無顯著風險':c.lv+'類'),h:'#risk-list',w:'AI 風險評估'})),{t:'造材後整堆原木智慧辨識材積（所管產業 AI 風險情境）',d:'第16條 目的事業 數位部 AI風險管理措施檢核系統 造林 林產 材積 非高風險',h:'#risk-industry',w:'AI 風險評估'},{t:'AI 風險評估',d:'風險評估 檢核表 內控 內控管理要點 AI基本法 第19條 甲類 乙類 丙類 人類監督 透明標示 救濟 年度評估',h:'#risk',w:'AI 風險評估'},{t:'使用規範與須知',d:'規範 指引 法規 公文 民意信箱',h:'#rules',w:'使用規範'}];
 const search=q=>{q=q.trim();const r=$('#res');if(!q){r.classList.remove('show');return}
  const ws=q.toLowerCase().split(/\s+/),hit=IDX.filter(o=>ws.every(w=>(o.t+o.d).toLowerCase().includes(w)));
  $('#resT').textContent=hit.length?`「${q}」找到 ${hit.length} 筆`:`「${q}」沒有符合的項目，試試「新聞」「公文」「造林」`;
