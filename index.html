@@ -315,6 +315,12 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
 .tblwrap{border:1px solid var(--line);border-radius:12px;overflow-x:auto;margin-top:8px}
 .when{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:10px;margin-top:8px}
 .when div{background:var(--card);border-left:4px solid var(--sun);border-radius:8px;padding:12px 14px;font-size:15px}
+.cases{width:100%;border-collapse:collapse;background:var(--card);font-size:15px;min-width:820px}
+.cases th,.cases td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}.cases th{background:var(--bg);font-weight:700;white-space:nowrap}
+.lv{display:inline-block;min-width:3.2em;white-space:nowrap;text-align:center;font-weight:900;border-radius:6px;padding:0 6px}.lv.丙{background:light-dark(#e5f0e7,#1a2e21);color:var(--moss)}.lv.無{background:var(--bg);color:var(--mute);font-weight:700}
+.cf{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
+.pend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:10px;margin-top:8px}
+.pend div{background:var(--card);border:1px dashed var(--amb);border-radius:10px;padding:12px 14px;font-size:15px}.pend small{display:block;color:var(--mute)}
 @media(max-width:900px){.rk-two{grid-template-columns:1fr}}
 @media(max-width:600px){.rk-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.rk-kpi b{font-size:26px}.tl{grid-template-columns:1fr;border-top:0;border-left:3px solid var(--moss);margin-left:7px}.tl li{padding:0 0 16px 18px}.tl li::before{top:2px;left:-9px}}
 </style>
@@ -367,7 +373,7 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
   <tbody>
    <tr><td>第三點</td><td>依行政院風險管理及危機處理作業手冊，把 AI 風險管理與內控監督融入日常業務與決策（減併簡原則）</td><td>115.11.13 函轉各分署、處、組室；內控、資安、個資制度導入及教育訓練宣導由資訊管理科錄案執行</td><td><span class="st ok">已辦理</span></td></tr>
    <tr><td>第四、五點</td><td>自行開發、委外或採購 AI，遵循 AI 基本法第 4 條七項原則；資安依資通安全管理法與機關資安維護計畫，個資依個資法事前評估</td><td>11 案中有 2 案勾選類型 0 資安及個資疑慮，依規定橋接本署既有資安維護計畫與個資管理機制處理</td><td><span class="st go">持續辦理</span></td></tr>
-   <tr><td>第六點</td><td>規劃前或重大功能變更時填具風險評估檢核表；持續使用者每年至少重新評估一次</td><td>已完成 11 案檢核表；專案清冊中另有 7 案在本次檢核資料中未見檢核表，請業管單位確認或補填；116 年起需辦理年度重新評估</td><td><span class="st todo">待補辦</span></td></tr>
+   <tr><td>第六點</td><td>規劃前或重大功能變更時填具風險評估檢核表；持續使用者每年至少重新評估一次</td><td>已完成 11 案檢核表；專案清冊中另有 7 案在本次檢核資料中未見檢核表（見下方清單）；116 年起需辦理年度重新評估</td><td><span class="st todo">待補辦</span></td></tr>
    <tr><td>第七至九點</td><td>依綜合判定辦理內控措施：甲、乙類 5 項全辦（乙類順序次於甲類）；丙類辦理 3.1 人類監督保留、3.2 透明標示</td><td>無甲、乙類；4 案丙類均已落實 3.1 與 3.2；7 案無顯著風險，其中 4 案仍自主保留人為覆核</td><td><span class="st ok">已辦理</span></td></tr>
    <tr><td>第十點</td><td>發生甲類情事、演算法嚴重偏差、生成重大違法內容、資料外洩或損害民眾權益時，立即暫停功能、啟動人工備援；資安事件 1 小時內完成通報，其他依危機處理程序或召開會議處理</td><td>沿用本署既有資安事件通報及危機處理程序；各 AI 系統主政單位需確認自己的暫停與人工備援作法</td><td><span class="st go">持續辦理</span></td></tr>
    <tr><td>第十一點</td><td>定期辦理並鼓勵同仁參與 AI 素養、資訊倫理及風險管理教育訓練</td><td>本入口網提供學習路徑、使用規範與使用紅綠燈；e 等公務園課程彙整於智安領航站</td><td><span class="st go">持續辦理</span></td></tr>
@@ -375,6 +381,15 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
   </tbody>
  </table></div>
 
+ <div class="sub2" id="risk-list"><h3>本署已完成的風險評估（11 案）</h3><span style="color:var(--mute);font-size:14px">依各單位填報的檢核表整理</span></div>
+ <div class="tblwrap"><table class="cases">
+  <thead><tr><th>系統／服務</th><th>業管單位</th><th>服務對象</th><th>識別出的風險</th><th>綜合判定</th><th>已落實的內控措施</th></tr></thead>
+  <tbody id="caseB"></tbody>
+ </table></div>
+
+ <div class="sub2"><h3>專案清冊中尚待確認檢核表的案件</h3><span style="color:var(--mute);font-size:14px">依 115.10.27 專案清冊比對</span></div>
+ <p style="margin:0;color:var(--mute);font-size:15px">下列案件在本次檢核資料中未見風險評估檢核表。請業管單位確認是否已填報；尚未填報者，依要點第六點在規劃或建置前補填。生成式 AI 對外服務（如智慧客服）通常需特別注意 3.2 透明標示。</p>
+ <div class="pend" id="pend"></div>
 </div></section>
 
 <style>
@@ -545,7 +560,29 @@ $('#path').innerHTML=PATH.map(([a,b],i)=>`<div><b>${i+1}. ${a}</b><span>${b}</sp
 $('#lr').innerHTML=LR.map(l=>`<a class="lk" href="${l.u}" target="_blank" rel="noopener"><b>${l.t}</b><span>${l.d}</span><small>開啟 →</small></a>`).join('');
 
 // AI 風險評估
-const RK={done:11,ab:0,c:4,none:7,pend:7};
+const CASES=[
+ {t:'生成式 AI（RAG）應用服務',u:'保育企劃組',o:'內部',r:'資安及個資、技術設計缺陷',lv:'丙',m:['3.1 人類監督','3.2 透明標示','資安個資橋接']},
+ {t:'AI 套裝軟體（ChatGPT、NotebookLM、Claude 等）',u:'保育企劃組',o:'內部',r:'技術設計缺陷（演算法偏見）',lv:'丙',m:['3.1 人類監督','3.2 透明標示']},
+ {t:'林火風險評估系統',u:'森林管理組',o:'對外公開',r:'技術設計缺陷（預測誤差、誤報漏報）',lv:'丙',m:['3.1 人類監督','3.2 透明標示']},
+ {t:'卓溪石平地區黑熊預警系統',u:'花蓮分署',o:'內部',r:'技術設計缺陷（辨識誤報漏報）',lv:'丙',m:['3.1 人類監督','3.2 透明標示']},
+ {t:'嘉明湖國家步道黑熊預警系統',u:'臺東分署',o:'內部',r:'技術設計缺陷，嚴重程度未達一般',lv:'無',m:['3.1 人類監督']},
+ {t:'大雪山地區台灣黑熊 AI 預警系統',u:'臺中分署',o:'內部',r:'未識別',lv:'無',m:['3.1 人類監督']},
+ {t:'阿里山林業鐵路 AI 辨識輔助偵測告警系統',u:'林鐵及文資處',o:'內部',r:'未識別',lv:'無',m:['3.1 人類監督','3.5 強化防護']},
+ {t:'林產系統造材後整堆原木智慧辨識材積調查模組',u:'森林產業組',o:'內部',r:'未識別',lv:'無',m:['3.1 人類監督','3.5 強化防護']},
+ {t:'航攝影像雲覆自動偵測之研究',u:'航遙測分署',o:'內部',r:'未識別',lv:'無',m:[]},
+ {t:'野生動物驅離防治系統應用',u:'保育管理組',o:'內部',r:'未識別',lv:'無',m:[]},
+ {t:'AI 錄音王（會議錄音轉文字）',u:'保育管理組',o:'內部',r:'資安及個資',lv:'無',m:['資安個資橋接']}];
+const PEND=[
+ ['AI 輔助林型土地覆蓋型判釋研究與三維圖資數化系統','保育企劃組','判別式','建置中'],
+ ['野生動物相片 AI 辨識系統專案計畫','保育管理組','判別式','執行中'],
+ ['社區林業計畫申辦資訊網（智慧客服）','保育管理組','生成式','建置中'],
+ ['山坡地開發利用回饋金管理系統（函釋 AI 小幫手知識庫）','森林產業組','生成式','執行中'],
+ ['林產管理資訊系統 AI 驅動智慧賦能計畫（AI 交談查詢）','森林產業組','生成式','執行中'],
+ ['縣市管河川及排水改善計畫成效評估（AI 知識庫問答、預算書輔助審查、影像模擬）','集水區治理組','生成式','簽核中'],
+ ['堰塞湖天然壩處理技術蒐集研擬及可行性評估（AI 輔助與語意化管理工具）','集水區治理組','生成式','簽核中']];
+$('#caseB').innerHTML=CASES.map(c=>`<tr><td><b>${c.t}</b></td><td>${c.u}</td><td>${c.o}</td><td>${c.r}</td><td><span class="lv ${c.lv}">${c.lv==='無'?'無顯著風險':c.lv+'類'}</span></td><td>${c.m.length?`<div class="cf">${c.m.map(x=>`<span class="tag tr">${x}</span>`).join('')}</div>`:'<span style="color:var(--mute)">—</span>'}</td></tr>`).join('');
+$('#pend').innerHTML=PEND.map(([t,u,k,s])=>`<div><b>${t}</b><small>${u}｜${k} AI｜${s}</small></div>`).join('');
+const RK={done:CASES.length,ab:CASES.filter(c=>c.lv==='甲'||c.lv==='乙').length,c:CASES.filter(c=>c.lv==='丙').length,none:CASES.filter(c=>c.lv==='無').length,pend:PEND.length};
 $('#rkKpi').innerHTML=[[RK.done,'已完成風險評估'],[RK.ab,'甲類、乙類'],[RK.c,'丙類（3.1、3.2 均已落實）'],[RK.none,'無顯著風險'],[RK.pend,'清冊中待確認檢核表']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
 const MX={非常嚴重:{高:'甲',中:'甲',低:'乙'},嚴重:{高:'甲',中:'乙',低:'丙'},一般:{高:'乙',中:'丙',低:'丙'}};
 const MEAS=[['3.1','人類監督保留：保留人為介入與最終覆核，不得完全由 AI 自動裁決'],['3.2','透明標示：於顯著處標示「本內容由人工智慧輔助／生成」'],['3.3','明確警語：明確標示注意事項或警語'],['3.4','建立救濟機制：提供申訴管道、決策解釋與權益救濟流程'],['3.5','強化防護：在採購契約或規格中加重資安、資料治理與防範偏見要求']];
@@ -578,7 +615,7 @@ addEventListener('hashchange',route);route();
 // 搜尋
 const IDX=[...LIVE.map(s=>({t:s.t,d:s.d+' '+s.f.join(' ')+' '+s.k,h:s.u,w:'已上線服務',x:1})),...BOTS.map(s=>({t:s.t,d:s.d+' '+s.k+' 小幫手 機器人 AI',h:s.u,w:'業務 AI 小幫手',x:1})),
  ...PR.map(p=>({t:'範本：'+p.t,d:p.p+' '+p.c+' 提示詞',h:'#prompts',w:'提示詞範本'})),...LIB.map(o=>({t:o.t,d:o.how+' '+o.a.map(a=>AREA[a]).join(' '),h:o.live||'#ideas',w:o.live?'業務 AI 小幫手':'AI 應用產生器',x:!!o.live})),
- {t:'資料可以丟給 AI 嗎？',d:'個資 機密 去識別 紅綠燈',h:'#check',w:'使用紅綠燈'},...LR.map(l=>({t:l.t,d:l.d+' 課程 學習',h:l.u,w:'學習資源',x:1})),{t:'AI 風險評估',d:'風險評估 檢核表 內控 內控管理要點 AI基本法 第19條 甲類 乙類 丙類 人類監督 透明標示 救濟 年度評估',h:'#risk',w:'AI 風險評估'},{t:'使用規範與須知',d:'規範 指引 法規 公文 民意信箱',h:'#rules',w:'使用規範'}];
+ {t:'資料可以丟給 AI 嗎？',d:'個資 機密 去識別 紅綠燈',h:'#check',w:'使用紅綠燈'},...LR.map(l=>({t:l.t,d:l.d+' 課程 學習',h:l.u,w:'學習資源',x:1})),...CASES.map(c=>({t:c.t,d:c.u+' 風險評估 '+(c.lv==='無'?'無顯著風險':c.lv+'類'),h:'#risk-list',w:'AI 風險評估'})),{t:'AI 風險評估',d:'風險評估 檢核表 內控 內控管理要點 AI基本法 第19條 甲類 乙類 丙類 人類監督 透明標示 救濟 年度評估',h:'#risk',w:'AI 風險評估'},{t:'使用規範與須知',d:'規範 指引 法規 公文 民意信箱',h:'#rules',w:'使用規範'}];
 const search=q=>{q=q.trim();const r=$('#res');if(!q){r.classList.remove('show');return}
  const ws=q.toLowerCase().split(/\s+/),hit=IDX.filter(o=>ws.every(w=>(o.t+o.d).toLowerCase().includes(w)));
  $('#resT').textContent=hit.length?`「${q}」找到 ${hit.length} 筆`:`「${q}」沒有符合的項目，試試「新聞」「公文」「造林」`;
