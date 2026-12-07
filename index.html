@@ -382,8 +382,8 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
   </div>
   <div class="calc" id="calc">
    <h3 style="margin-bottom:12px">風險類別試算</h3>
-   <div class="q"><b>嚴重程度（檢核項目 2.4）</b><div class="seg" data-k="s"><button type="button" data-v="非常嚴重">非常嚴重</button><button type="button" data-v="嚴重">嚴重</button><button type="button" data-v="一般">一般</button><button type="button" data-v="無">都不符合</button></div></div>
-   <div class="q"><b>發生機率（檢核項目 2.5）</b><div class="seg" data-k="p"><button type="button" data-v="高">高</button><button type="button" data-v="中">中</button><button type="button" data-v="低">低</button></div></div>
+   <div class="q"><b>嚴重程度（檢核項目 2.4）</b><div class="seg" data-k="s"><button type="button" data-val="非常嚴重">非常嚴重</button><button type="button" data-val="嚴重">嚴重</button><button type="button" data-val="一般">一般</button><button type="button" data-val="無">都不符合</button></div></div>
+   <div class="q"><b>發生機率（檢核項目 2.5）</b><div class="seg" data-k="p"><button type="button" data-val="高">高</button><button type="button" data-val="中">中</button><button type="button" data-val="低">低</button></div></div>
    <table class="mx" id="mx"><thead><tr><th>嚴重程度＼機率</th><th>高</th><th>中</th><th>低</th></tr></thead><tbody></tbody></table>
    <div class="verdict" id="verdict" aria-live="polite">選擇嚴重程度與發生機率，就會顯示類別與必辦措施。</div>
   </div>
@@ -677,14 +677,14 @@ const MX={非常嚴重:{高:'甲',中:'甲',低:'乙'},嚴重:{高:'甲',中:'�
 const MEAS=[['3.1','人類監督保留：保留人為介入與最終覆核，不得完全由 AI 自動裁決'],['3.2','透明標示：於顯著處標示「本內容由人工智慧輔助／生成」'],['3.3','明確警語：明確標示注意事項或警語'],['3.4','建立救濟機制：提供申訴管道、決策解釋與權益救濟流程'],['3.5','強化防護：在採購契約或規格中加重資安、資料治理與防範偏見要求']];
 const rsel={s:'',p:''};
 const drawMx=()=>{$('#mx tbody').innerHTML=Object.entries(MX).map(([s,r])=>`<tr><th>${s}</th>${['高','中','低'].map(p=>`<td class="c${r[p]}${rsel.s===s&&rsel.p===p?' hit':''}">${r[p]}</td>`).join('')}</tr>`).join('');
- document.querySelectorAll('#calc .seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',rsel[g.dataset.k]===b.dataset.v)));
+ document.querySelectorAll('#calc .seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',rsel[g.dataset.k]===b.dataset.val)));
  const v=$('#verdict');
  if(rsel.s==='無'){v.innerHTML='<b>無顯著風險</b><br>2.4 嚴重程度都不符合（或 2.1 至 2.3 都為「否」）時，不需判定類別。仍建議保留人為覆核，並每年重新評估。';return}
  if(!rsel.s||!rsel.p){v.textContent='選擇嚴重程度與發生機率，就會顯示類別與必辦措施。';return}
  const c=MX[rsel.s][rsel.p],need=c==='丙'?MEAS.slice(0,2):MEAS;
  v.innerHTML=`<b>${c}類</b>　${c==='甲'?'5 項內控措施全部必辦，並優先處理。':c==='乙'?'5 項內控措施全部必辦，落實順序次於甲類。':'必辦 3.1 與 3.2。'}<ul>${need.map(([k,t])=>`<li><b style="font-size:15px">${k}</b> ${t}</li>`).join('')}</ul><div style="margin-top:6px;font-size:14px;color:var(--mute)">確實不適用的必辦項目（例如不涉決策或不產出內容），可勾選「不適用」並寫明理由。</div>`};
 drawMx();
-$('#calc').addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;const k=b.parentNode.dataset.k;rsel[k]=rsel[k]===b.dataset.v?'':b.dataset.v;drawMx()});
+$('#calc').addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;const k=b.parentNode.dataset.k;rsel[k]=rsel[k]===b.dataset.val?'':b.dataset.val;drawMx()});
 
 // 首頁儀表板與分頁
 $('#hstat').innerHTML=[[LIVE.length+BOTS.length,'項上線服務'],[PR.length,'個提示詞範本'],[LIB.length,'項應用構想'],[RK.done,'案風險評估']].map(([n,s])=>`<span><b>${n}</b>${s}</span>`).join('');
