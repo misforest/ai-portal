@@ -107,7 +107,9 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
 .sub6{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .sub6 a{display:block;background:var(--bg);border-radius:10px;padding:10px 12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px}.sub6 a small{display:block;font-weight:400;color:var(--mute);font-size:13px}.sub6 a:hover{background:var(--leaf);color:var(--moss)}
 .dc .more{margin-top:auto;font-weight:700;color:var(--moss)}
-.crumb{background:var(--card);border-bottom:1px solid var(--line)}.crumb{padding:0 max(5vw,16px)}.crumb .in{padding:12px 0;display:flex;gap:8px;align-items:center;font-size:15px}
+.crumb{background:var(--card);border-bottom:1px solid var(--line)}#risk div[data-sv]{display:none}body[data-sv=ov] #risk div[data-sv=ov],body[data-sv=assess] #risk div[data-sv=assess],body[data-sv=control] #risk div[data-sv=control],body[data-sv=sov] #risk div[data-sv=sov]{display:block}
+.rk-dash{margin-top:4px}.rk-dash .dc p b{font-weight:700}
+.crumb{padding:0 max(5vw,16px)}.crumb .in{padding:12px 0;display:flex;gap:8px;align-items:center;font-size:15px}
 .crumb a{text-decoration:none;font-weight:700}.crumb span{color:var(--mute)}
 .tnav{position:sticky;top:var(--navh,66px);z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
 .tnav{padding:0 max(5vw,16px)}.tnav .in{display:flex;gap:6px;overflow-x:auto;padding:10px 0}
@@ -127,7 +129,7 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
    <div class="sub6"><a href="#prompts">提示詞範本<small id="dPr"></small></a><a href="#ideas">應用產生器<small id="dId"></small></a><a href="#check">使用紅綠燈<small>資料能不能丟給 AI</small></a><a href="#learn">學習資源<small>四階段學習路徑</small></a><a href="#rules">使用規範<small>可以與不要這樣做</small></a><a href="#propose">我要提案<small>把需求交給資訊科</small></a></div></div>
  </div>
 </div></section>
-<nav class="crumb" data-v="live risk tools" aria-label="目前位置"><div class="in"><a href="#top">← 首頁</a><span>/</span><b id="crumbT"></b></div></nav>
+<nav class="crumb" data-v="live risk tools" aria-label="目前位置"><div class="in"><a href="#top">← 首頁</a><span>/</span><b id="crumbT"></b><span id="crumbS" hidden></span></div></nav>
 <nav class="tnav" id="tools" data-v="tools" aria-label="AI 應用與學習"><div class="in"><a href="#prompts">提示詞範本</a><a href="#ideas">應用產生器</a><a href="#check">使用紅綠燈</a><a href="#learn">學習資源</a><a href="#rules">使用規範</a><a href="#propose">我要提案</a></div></nav>
 
 <style>
@@ -339,26 +341,23 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
 @media(max-width:600px){.rk-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.rk-kpi b{font-size:26px}.tl{grid-template-columns:1fr;border-top:0;border-left:3px solid var(--moss);margin-left:7px}.tl li{padding:0 0 16px 18px}.tl li::before{top:2px;left:-9px}}
 </style>
 <section class="band rk-band" id="risk" data-v="risk"><div class="in">
- <h2>AI 風險評估／內控／主權</h2>
- <p class="lead">依《人工智慧基本法》第 19 條，政府使用 AI 執行業務或提供服務，應先做風險評估，並訂定內控管理機制。這裡整理「政府人工智慧應用風險評估檢核表」與「農業部及所屬機關（構）人工智慧應用內控管理要點」的應配合事項，以及本署目前的辦理情形；另收錄主權 AI 訓練語料釋出的盤點成果；並收錄本署在數位部「AI 風險管理措施檢核系統」登錄的所管產業 AI 風險情境。</p>
- <div class="rk-law"><span><b>法源</b>　AI 基本法第 19 條（115.1.14 公布）</span><span><b>部頒要點</b>　農業部 115.10.29 農資字第 1150152732 號函</span><span><b>本署轉知</b>　115.11.13 林企字第 1152228328 號函</span><span><b>錄案執行</b>　保育企劃組資訊管理科</span></div>
-
+ <h2 id="rkH" style="margin-bottom:14px">AI 風險評估／內控／主權</h2>
+<div data-sv="ov">
+ <p class="lead" style="margin-top:-6px">依《人工智慧基本法》整理本署 AI 的風險評估（第 16、19 條）、內控管理要點的應配合事項，以及主權 AI 訓練語料釋出情形。點選下方類別查看細項。</p>
+ <div class="dash rk-dash">
+  <a class="dc" href="#risk-assess"><div class="hd"><span class="no">1</span><h3>風險評估</h3></div>
+   <div class="kp"><div><b id="ovA1">0</b><span>已完成評估</span></div><div><b id="ovA2">0</b><span>甲、乙類</span></div><div><b id="ovA3">0</b><span>待確認</span></div></div>
+   <p>政府自用 AI 依第 19 條填檢核表；所管產業 AI 依第 16 條登錄數位部檢核系統（1 項情境，非高風險）。</p><span class="more">查看評估結果 →</span></a>
+  <a class="dc" href="#risk-control"><div class="hd"><span class="no">2</span><h3>內控</h3></div>
+   <div class="kp"><div><b id="ovC1">0</b><span>應配合事項</span></div><div><b id="ovC2">0</b><span>已辦理</span></div><div><b id="ovC3">0</b><span>待補辦</span></div></div>
+   <p>農業部人工智慧應用內控管理要點（115.10.29）。下個期限 <b style="color:var(--ink)">116.01.14</b>：訂定使用規範或內控機制。</p><span class="more">查看應配合事項與進度 →</span></a>
+  <a class="dc" href="#risk-sov"><div class="hd"><span class="no">3</span><h3>主權 AI</h3></div>
+   <div class="kp"><div><b id="ovS1">0</b><span>可釋出語料</span></div><div><b id="ovS2">0</b><span>來源單位</span></div><div><b id="ovS3">0</b><span>主權授權</span></div></div>
+   <p>配合臺灣主權 AI 訓練語料庫，盤點本署可釋出的文本語料（115.10.07 奉核回復農業部）。</p><span class="more">查看語料清單 →</span></a>
+ </div>
+</div>
+<div data-sv="assess" id="risk-assess">
  <div class="rk-kpi" id="rkKpi"></div>
-
- <h3 style="margin-bottom:18px">法規期限與本署進度</h3>
- <ol class="tl">
-  <li class="done"><time>115.01.14</time><span>AI 基本法公布施行</span></li>
-  <li class="done"><time>115.05.06</time><span>數位發展部說明檢核表與內控要點範本</span></li>
-  <li class="done"><time>115.06</time><span>各單位填報風險評估檢核表，陸續完成 14 案</span><small>已辦理</small></li>
-  <li class="done"><time>115.07.14</time><span>期限：完成已使用 AI 的風險評估（公布後 6 個月）</span></li>
-  <li class="done"><time>115.09.22</time><span>農業部函請盤點可釋出的主權 AI 訓練語料</span></li>
-  <li class="done"><time>115.10.07</time><span>主權 AI 語料盤點 38 項奉核，回復農業部</span><small>已辦理</small></li>
-  <li class="done"><time>115.10.27</time><span>本署彙整「全署 AI 應用委外（補助）專案清冊」13 案</span><small>已辦理</small></li>
-  <li class="done"><time>115.10.29</time><span>農業部訂定內控管理要點，即日生效</span></li>
-  <li class="done"><time>115.11.13</time><span>本署函轉要點，配合事項由資訊管理科錄案執行</span><small>已辦理</small></li>
-  <li class="done"><time>115.11.24</time><span>於數位部 AI 風險管理措施檢核系統登錄所管產業 AI 風險情境（第 16 條）</span><small>已辦理</small></li>
-  <li class="now"><time>116.01.14</time><span>期限：依業務性質訂定使用規範或內控機制（公布後 1 年）</span><small>持續辦理</small></li>
- </ol>
 
  <div class="rk-two">
   <div>
@@ -383,20 +382,6 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
    <div class="verdict" id="verdict" aria-live="polite">選擇嚴重程度與發生機率，就會顯示類別與必辦措施。</div>
   </div>
  </div>
-
- <div class="sub2"><h3>內控管理要點：應配合事項與本署辦理情形</h3></div>
- <div class="tblwrap"><table class="duty">
-  <thead><tr><th>要點</th><th>應配合事項</th><th>本署辦理情形</th><th>狀態</th></tr></thead>
-  <tbody>
-   <tr><td>第三點</td><td>依行政院風險管理及危機處理作業手冊，把 AI 風險管理與內控監督融入日常業務與決策（減併簡原則）</td><td>115.11.13 函轉各分署、處、組室；內控、資安、個資制度導入及教育訓練宣導由資訊管理科錄案執行</td><td><span class="st ok">已辦理</span></td></tr>
-   <tr><td>第四、五點</td><td>自行開發、委外或採購 AI，遵循 AI 基本法第 4 條七項原則；資安依資通安全管理法與機關資安維護計畫，個資依個資法事前評估</td><td>14 案中有 2 案勾選類型 0 資安及個資疑慮，依規定橋接本署既有資安維護計畫與個資管理機制處理</td><td><span class="st go">持續辦理</span></td></tr>
-   <tr><td>第六點</td><td>規劃前或重大功能變更時填具風險評估檢核表；持續使用者每年至少重新評估一次</td><td>已完成 14 案檢核表；專案清冊中另有 6 案在本次檢核資料中未見檢核表（見下方清單）；116 年起需辦理年度重新評估</td><td><span class="st todo">待補辦</span></td></tr>
-   <tr><td>第七至九點</td><td>依綜合判定辦理內控措施：甲、乙類 5 項全辦（乙類順序次於甲類）；丙類辦理 3.1 人類監督保留、3.2 透明標示</td><td>無甲、乙類；4 案丙類均已落實 3.1 與 3.2；10 案無顯著風險，其中 7 案仍自主保留人為覆核（集水區治理組 3 案更自主落實 3.1 至 3.5 全部措施）</td><td><span class="st ok">已辦理</span></td></tr>
-   <tr><td>第十點</td><td>發生甲類情事、演算法嚴重偏差、生成重大違法內容、資料外洩或損害民眾權益時，立即暫停功能、啟動人工備援；資安事件 1 小時內完成通報，其他依危機處理程序或召開會議處理</td><td>沿用本署既有資安事件通報及危機處理程序；各 AI 系統主政單位需確認自己的暫停與人工備援作法</td><td><span class="st go">持續辦理</span></td></tr>
-   <tr><td>第十一點</td><td>定期辦理並鼓勵同仁參與 AI 素養、資訊倫理及風險管理教育訓練</td><td>本入口網提供學習路徑、使用規範與使用紅綠燈；e 等公務園課程彙整於智安領航站</td><td><span class="st go">持續辦理</span></td></tr>
-   <tr><td>第十二點</td><td>內控機制由農業部定期檢視、滾動檢討</td><td>配合農業部不定期工作會議提報辦理情形</td><td><span class="st go">配合辦理</span></td></tr>
-  </tbody>
- </table></div>
 
  <div class="sub2" id="risk-list"><h3>本署已完成的風險評估（14 案）</h3><span style="color:var(--mute);font-size:14px">依各單位填報的檢核表整理</span></div>
  <div class="tblwrap"><table class="cases">
@@ -427,6 +412,41 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
   </div>
  </div>
 
+</div>
+<div data-sv="control" id="risk-control">
+ <div class="rk-law"><span><b>法源</b>　AI 基本法第 19 條（115.1.14 公布）</span><span><b>部頒要點</b>　農業部 115.10.29 農資字第 1150152732 號函</span><span><b>本署轉知</b>　115.11.13 林企字第 1152228328 號函</span><span><b>錄案執行</b>　保育企劃組資訊管理科</span></div>
+
+ <h3 style="margin-bottom:18px">法規期限與本署進度</h3>
+ <ol class="tl">
+  <li class="done"><time>115.01.14</time><span>AI 基本法公布施行</span></li>
+  <li class="done"><time>115.05.06</time><span>數位發展部說明檢核表與內控要點範本</span></li>
+  <li class="done"><time>115.06</time><span>各單位填報風險評估檢核表，陸續完成 14 案</span><small>已辦理</small></li>
+  <li class="done"><time>115.07.14</time><span>期限：完成已使用 AI 的風險評估（公布後 6 個月）</span></li>
+  <li class="done"><time>115.09.22</time><span>農業部函請盤點可釋出的主權 AI 訓練語料</span></li>
+  <li class="done"><time>115.10.07</time><span>主權 AI 語料盤點 38 項奉核，回復農業部</span><small>已辦理</small></li>
+  <li class="done"><time>115.10.27</time><span>本署彙整「全署 AI 應用委外（補助）專案清冊」13 案</span><small>已辦理</small></li>
+  <li class="done"><time>115.10.29</time><span>農業部訂定內控管理要點，即日生效</span></li>
+  <li class="done"><time>115.11.13</time><span>本署函轉要點，配合事項由資訊管理科錄案執行</span><small>已辦理</small></li>
+  <li class="done"><time>115.11.24</time><span>於數位部 AI 風險管理措施檢核系統登錄所管產業 AI 風險情境（第 16 條）</span><small>已辦理</small></li>
+  <li class="now"><time>116.01.14</time><span>期限：依業務性質訂定使用規範或內控機制（公布後 1 年）</span><small>持續辦理</small></li>
+ </ol>
+
+ <div class="sub2"><h3>內控管理要點：應配合事項與本署辦理情形</h3></div>
+ <div class="tblwrap"><table class="duty">
+  <thead><tr><th>要點</th><th>應配合事項</th><th>本署辦理情形</th><th>狀態</th></tr></thead>
+  <tbody>
+   <tr><td>第三點</td><td>依行政院風險管理及危機處理作業手冊，把 AI 風險管理與內控監督融入日常業務與決策（減併簡原則）</td><td>115.11.13 函轉各分署、處、組室；內控、資安、個資制度導入及教育訓練宣導由資訊管理科錄案執行</td><td><span class="st ok">已辦理</span></td></tr>
+   <tr><td>第四、五點</td><td>自行開發、委外或採購 AI，遵循 AI 基本法第 4 條七項原則；資安依資通安全管理法與機關資安維護計畫，個資依個資法事前評估</td><td>14 案中有 2 案勾選類型 0 資安及個資疑慮，依規定橋接本署既有資安維護計畫與個資管理機制處理</td><td><span class="st go">持續辦理</span></td></tr>
+   <tr><td>第六點</td><td>規劃前或重大功能變更時填具風險評估檢核表；持續使用者每年至少重新評估一次</td><td>已完成 14 案檢核表；專案清冊中另有 6 案在本次檢核資料中未見檢核表（見下方清單）；116 年起需辦理年度重新評估</td><td><span class="st todo">待補辦</span></td></tr>
+   <tr><td>第七至九點</td><td>依綜合判定辦理內控措施：甲、乙類 5 項全辦（乙類順序次於甲類）；丙類辦理 3.1 人類監督保留、3.2 透明標示</td><td>無甲、乙類；4 案丙類均已落實 3.1 與 3.2；10 案無顯著風險，其中 7 案仍自主保留人為覆核（集水區治理組 3 案更自主落實 3.1 至 3.5 全部措施）</td><td><span class="st ok">已辦理</span></td></tr>
+   <tr><td>第十點</td><td>發生甲類情事、演算法嚴重偏差、生成重大違法內容、資料外洩或損害民眾權益時，立即暫停功能、啟動人工備援；資安事件 1 小時內完成通報，其他依危機處理程序或召開會議處理</td><td>沿用本署既有資安事件通報及危機處理程序；各 AI 系統主政單位需確認自己的暫停與人工備援作法</td><td><span class="st go">持續辦理</span></td></tr>
+   <tr><td>第十一點</td><td>定期辦理並鼓勵同仁參與 AI 素養、資訊倫理及風險管理教育訓練</td><td>本入口網提供學習路徑、使用規範與使用紅綠燈；e 等公務園課程彙整於智安領航站</td><td><span class="st go">持續辦理</span></td></tr>
+   <tr><td>第十二點</td><td>內控機制由農業部定期檢視、滾動檢討</td><td>配合農業部不定期工作會議提報辦理情形</td><td><span class="st go">配合辦理</span></td></tr>
+  </tbody>
+ </table></div>
+
+</div>
+<div data-sv="sov" id="risk-sov">
  <div class="sub2" id="sovereign"><h3>主權 AI 訓練語料釋出</h3><span style="color:var(--mute);font-size:14px">農業部 115.09.22 農資字第 1150152668 號函</span></div>
  <p style="margin:0 0 12px;max-width:62em">行政院 115.6.23「國家人工智慧戰略特別委員會」把「擴大 AI 訓練語料釋出」列為優先任務。各部會配合數位發展部「建構臺灣主權 AI 訓練語料庫行動計畫」，盤點並釋出可供 AI 訓練、具臺灣文化價值的高品質文本語料。本署 115.9.23 請各組室、分署、處盤點，115.10.07 奉核後，把語料盤點調查表回復農業部。</p>
  <div class="rk-kpi" id="cpKpi"></div>
@@ -443,7 +463,8 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
  </div>
  <h3 style="font-size:16px;margin:20px 0 0">本署可釋出語料清單（38 項，依來源單位）</h3>
  <div class="cps" id="cps"></div>
-</div></section>
+</div></div>
+</section>
 
 <style>
 .pf{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;align-items:start}
@@ -667,13 +688,21 @@ $('#dPr').textContent=`${PR.length} 個範本`;$('#dId').textContent=`${LIB.leng
 const VT={live:'已上線服務',risk:'AI 風險評估／內控／主權',tools:'AI 應用與學習'};
 const route=()=>{const id=decodeURIComponent(location.hash.slice(1));const el=id&&document.getElementById(id);
  let v=(el&&el.closest('[data-v]'))?el.closest('[data-v]').dataset.v.split(' ')[0]:'home';if(!VT[v])v='home';
- document.body.dataset.view=v;$('#crumbT').textContent=VT[v]||'';
+ document.body.dataset.view=v;
+ const SV={assess:'風險評估',control:'內控',sov:'主權 AI'};let sv='ov';if(v==='risk'&&el&&id!=='risk'){const w=el.closest('[data-sv]');if(w)sv=w.dataset.sv}
+ document.body.dataset.sv=sv;$('#rkH').textContent=sv==='ov'?'AI 風險評估／內控／主權':SV[sv];
+ const ct=$('#crumbT'),cs=$('#crumbS');
+ if(v==='risk'&&sv!=='ov'){ct.innerHTML='<a href="#risk">'+VT[v]+'</a>';cs.hidden=false;cs.innerHTML='<span>/</span> <b>'+SV[sv]+'</b>'}else{ct.textContent=VT[v]||'';cs.hidden=true}
  document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('cur',a.dataset.nv===v));
  document.documentElement.style.setProperty('--navh',$('.nav').offsetHeight+'px');
  if(v!=='home')$('#res').classList.remove('show');
  document.documentElement.style.scrollPaddingTop=($('.nav').offsetHeight+(v==='tools'?$('#tools').offsetHeight:0)+8)+'px';
- if(el&&v!=='home'&&!['live','risk','tools'].includes(id))el.scrollIntoView();else if(!(v==='home'&&id==='res'))scrollTo(0,0)};
+ if(el&&v!=='home'&&!['live','risk','tools','risk-assess','risk-control','risk-sov'].includes(id))el.scrollIntoView();else if(!(v==='home'&&id==='res'))scrollTo(0,0)};
 addEventListener('hashchange',route);route();
+{const st=[...document.querySelectorAll('#risk-control .duty .st')];
+$('#ovA1').textContent=RK.done;$('#ovA2').textContent=RK.ab;$('#ovA3').textContent=RK.pend;
+$('#ovC1').textContent=st.length;$('#ovC2').textContent=st.filter(x=>x.classList.contains('ok')).length;$('#ovC3').textContent=st.filter(x=>x.classList.contains('todo')).length;
+$('#ovS1').textContent=CORPUS.length;$('#ovS2').textContent=new Set(CORPUS.map(r=>r[0])).size;$('#ovS3').textContent=CORPUS.filter(r=>r[5]==='主權').length;}
 // 搜尋
 const IDX=[...LIVE.map(s=>({t:s.t,d:s.d+' '+s.f.join(' ')+' '+s.k,h:s.u,w:'已上線服務',x:1})),...BOTS.map(s=>({t:s.t,d:s.d+' '+s.k+' 小幫手 機器人 AI',h:s.u,w:'業務 AI 小幫手',x:1})),
  ...PR.map(p=>({t:'範本：'+p.t,d:p.p+' '+p.c+' 提示詞',h:'#prompts',w:'提示詞範本'})),...LIB.map(o=>({t:o.t,d:o.how+' '+o.a.map(a=>AREA[a]).join(' '),h:o.live||'#ideas',w:o.live?'業務 AI 小幫手':'AI 應用產生器',x:!!o.live})),
