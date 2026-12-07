@@ -51,6 +51,10 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
 .sbox{display:flex;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px #0004;max-width:560px}
 .sbox input{flex:1;border:0;padding:14px 16px;min-height:52px;color:#17231b;background:#fff}
 .sbox button{border:0;background:var(--sun);color:#3a2600;font-weight:900;padding:0 20px}
+.eyebrow{display:inline-block;margin-bottom:6px;font-size:14px;font-weight:700;letter-spacing:.08em;color:#3a2600;background:var(--sun);border-radius:99px;padding:3px 12px}
+.hero h1 em{font-style:normal;color:var(--sun)}
+.quick .hot{font-size:13px;color:#cfe3d4;align-self:center;margin-right:2px;letter-spacing:.05em}
+.hstat{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:#cfe3d4;margin:-12px 0 28px}.hstat b{color:#fff;font-size:20px;font-weight:900;margin-right:4px}
 .quick{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 28px}.quick button{background:#ffffff1f;border:1px solid #ffffff33;color:#fff;border-radius:99px;padding:4px 14px;min-height:36px;font-size:14px}.quick button:hover{background:#ffffff33}
 .scene{position:relative;aspect-ratio:16/10;min-height:240px}.scene svg{position:absolute;inset:0;width:100%;height:100%}
 .stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#ffffff26;border-top:1px solid #ffffff26;margin-top:-1px}
@@ -60,10 +64,12 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
 <header class="band hero" id="top" data-v="home"><div class="in">
  <div class="hg">
   <div>
-   <h1>林保署同仁的 AI 起點</h1>
-   <p>工具、新聞、課程、提示詞與使用規範都在這裡。先搜尋，或直接從下方的站點出發。</p>
-   <form class="sbox" id="sform" role="search"><input id="q" type="search" placeholder="例如：退休金、提示詞、造林、資安通報…" aria-label="搜尋入口網"><button>搜尋</button></form>
-   <div class="quick" id="quick"><button>造林</button><button>質詢</button><button>新聞</button><button>公文</button><button>會議紀錄</button><button>退休金</button><button>課程</button><button>影像辨識</button></div>
+   <span class="eyebrow">林保署同仁專屬｜AI 一站通</span>
+   <h1><em>AI 林道</em>，從這裡出發</h1>
+   <p>上線服務、提示詞範本、風險評估與學習資源一次找齊。打個關鍵字，或從下方三大站點啟程，讓 AI 幫你把公務走得更快、更穩。</p>
+   <form class="sbox" id="sform" role="search"><input id="q" type="search" placeholder="想找什麼？試試「造林」「公文」「黑熊」…" aria-label="搜尋入口網"><button>搜尋</button></form>
+   <div class="quick" id="quick"><span class="hot">熱門搜尋</span><button>造林</button><button>質詢</button><button>公文</button><button>會議紀錄</button><button>退休金</button><button>黑熊</button><button>風險評估</button><button>主權</button></div>
+   <div class="hstat" id="hstat"></div>
   </div>
   <div class="scene" aria-hidden="true"><svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMax slice">
    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d6a3c"/><stop offset="1" stop-color="#14532d"/></linearGradient>
@@ -79,7 +85,7 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
     <g transform="translate(130 352)"><circle r="12" fill="#f0b14a"/><circle r="20" fill="none" stroke="#f0b14a" opacity=".5"/><text x="-26" y="-26">智安領航站</text></g>
     <g transform="translate(232 296)"><circle r="12" fill="#f0b14a"/><circle r="20" fill="none" stroke="#f0b14a" opacity=".5"/><text x="-40" y="-26">公務好好用工具箱</text></g>
     <g transform="translate(388 264)"><circle r="12" fill="#f0b14a"/><circle r="20" fill="none" stroke="#f0b14a" opacity=".5"/><text x="-34" y="-26">業務 AI 小幫手</text></g>
-    <g transform="translate(540 214)"><circle r="11" fill="none" stroke="#f3e2b8" stroke-width="3" stroke-dasharray="4 4"/><text x="-50" y="-24" fill="#cfe3d4">業務 AI（規劃中）</text></g>
+    <g transform="translate(540 214)"><circle r="11" fill="none" stroke="#f3e2b8" stroke-width="3" stroke-dasharray="4 4"/><text x="-58" y="-24" fill="#cfe3d4">下一站：你的提案</text></g>
    </g>
   </svg></div>
  </div>
@@ -681,6 +687,7 @@ drawMx();
 $('#calc').addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;const k=b.parentNode.dataset.k;rsel[k]=rsel[k]===b.dataset.v?'':b.dataset.v;drawMx()});
 
 // 首頁儀表板與分頁
+$('#hstat').innerHTML=[[LIVE.length+BOTS.length,'項上線服務'],[PR.length,'個提示詞範本'],[LIB.length,'項應用構想'],[RK.done,'案風險評估']].map(([n,s])=>`<span><b>${n}</b>${s}</span>`).join('');
 $('#dLive').textContent=LIVE.length+BOTS.length;$('#dSite').textContent=LIVE.length;$('#dBot').textContent=BOTS.length;
 $('#dLiveL').innerHTML=[...LIVE,...BOTS].map(s=>`<li>${s.t}</li>`).join('');
 $('#dRk1').textContent=RK.done;$('#dRk2').textContent=RK.ab;$('#dRk3').textContent=RK.pend;
