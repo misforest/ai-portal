@@ -44,50 +44,35 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
 </div></nav>
 
 <style>
-.hero{background:var(--forest);color:#f1f7f2;padding-bottom:0;overflow:hidden}
-.hg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;align-items:end}
-.hero h1{font-size:clamp(34px,5vw,54px);font-weight:900;line-height:1.05;margin-top:8px}
+.hero{background:radial-gradient(900px 520px at 88% 18%,#f0b14a33,transparent 60%),radial-gradient(700px 500px at 100% 100%,#2f7d4b66,transparent 70%),linear-gradient(160deg,#1a6238 0%,#14532d 45%,#0f3f22 100%);color:#f1f7f2;padding-bottom:0;overflow:hidden;position:relative}
+.hero::after{content:"AI";position:absolute;right:-1vw;bottom:-6vw;font:900 clamp(180px,26vw,420px)/1 "Noto Sans TC",sans-serif;color:#ffffff08;letter-spacing:-.04em;pointer-events:none}
+.hg{display:block;max-width:980px}
+.hero h1{font-size:clamp(40px,6.2vw,80px);font-weight:900;line-height:1.08;margin-top:10px;letter-spacing:-.01em}
+.hero .sub{font-size:clamp(17px,1.6vw,20px);max-width:40em}.hero .sub b{color:#fff}
+.hero .in{position:relative;z-index:1}
 .hero p{color:#cfe3d4;max-width:30em;margin:14px 0 22px;font-size:17px}
 .sbox{display:flex;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px #0004;max-width:560px}
 .sbox input{flex:1;border:0;padding:14px 16px;min-height:52px;color:#17231b;background:#fff}
 .sbox button{border:0;background:var(--sun);color:#3a2600;font-weight:900;padding:0 20px}
 .eyebrow{display:inline-block;margin-bottom:6px;font-size:14px;font-weight:700;letter-spacing:.08em;color:#3a2600;background:var(--sun);border-radius:99px;padding:3px 12px}
-.hero h1 em{font-style:normal;color:var(--sun)}
+.hero h1 em{font-style:normal;color:var(--sun);text-shadow:0 0 28px #f0b14a55}
 .quick .hot{font-size:13px;color:#cfe3d4;align-self:center;margin-right:2px;letter-spacing:.05em}
-.hstat{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:#cfe3d4;margin:-12px 0 28px}.hstat b{color:#fff;font-size:20px;font-weight:900;margin-right:4px}
+.hstat{display:flex;flex-wrap:wrap;gap:10px;margin:-6px 0 30px}.hstat span{display:flex;align-items:baseline;gap:6px;background:#ffffff14;border:1px solid #ffffff26;border-radius:14px;padding:8px 16px;font-size:15px;color:#cfe3d4}.hstat b{color:var(--sun);font-size:28px;font-weight:900;line-height:1}
 .quick{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 28px}.quick button{background:#ffffff1f;border:1px solid #ffffff33;color:#fff;border-radius:99px;padding:4px 14px;min-height:36px;font-size:14px}.quick button:hover{background:#ffffff33}
-.scene{position:relative;aspect-ratio:16/10;min-height:240px}.scene svg{position:absolute;inset:0;width:100%;height:100%}
 .stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#ffffff26;border-top:1px solid #ffffff26;margin-top:-1px}
 .stat div{background:#123f24;padding:14px 16px}.stat b{font-size:clamp(26px,3.4vw,36px);font-weight:900;display:block;line-height:1;color:var(--sun)}.stat span{font-size:14px;color:#cfe3d4}
-@media(max-width:820px){.hg{grid-template-columns:1fr}.scene{aspect-ratio:16/9}}
+
 </style>
 <header class="band hero" id="top" data-v="home"><div class="in">
  <div class="hg">
   <div>
-   <span class="eyebrow">林保署同仁專屬｜AI 一站通</span>
-   <h1><em>AI 林道</em>，從這裡出發</h1>
-   <p>上線服務、提示詞範本、風險評估與學習資源一次找齊。打個關鍵字，或從下方三大站點啟程，讓 AI 幫你把公務走得更快、更穩。</p>
+   <span class="eyebrow">AI 林道，從這裡出發</span>
+   <h1>重複的交給 <em>AI</em>，<br>時間還給<em>山林</em>。</h1>
+   <p class="sub">林保署同仁的 AI 一站通：上線服務、提示詞、風險評估、工具授權，<b>搜一下就到</b>，或從下方四大站點出發。</p>
    <form class="sbox" id="sform" role="search"><input id="q" type="search" placeholder="想找什麼？試試「造林」「公文」「黑熊」…" aria-label="搜尋入口網"><button>搜尋</button></form>
    <div class="quick" id="quick"><span class="hot">熱門搜尋</span><button>造林</button><button>質詢</button><button>公文</button><button>會議紀錄</button><button>退休金</button><button>黑熊</button><button>風險評估</button><button>主權</button></div>
    <div class="hstat" id="hstat"></div>
   </div>
-  <div class="scene" aria-hidden="true"><svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMax slice">
-   <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d6a3c"/><stop offset="1" stop-color="#14532d"/></linearGradient>
-   <g id="tr"><path d="M0-34L13-8H6L17 10H-17L-6-8H-13Z"/><rect x="-2" y="10" width="4" height="8"/></g></defs>
-   <rect width="640" height="400" fill="url(#sky)"/>
-   <circle cx="520" cy="80" r="34" fill="#f0b14a" opacity=".9"/><circle cx="520" cy="80" r="52" fill="#f0b14a" opacity=".12"/>
-   <path d="M0 230L90 150 170 210 270 110 380 200 470 130 560 190 640 150V400H0Z" fill="#2c7a4a" opacity=".55"/>
-   <path d="M0 280L120 200 230 260 330 190 450 270 560 220 640 250V400H0Z" fill="#1c5e36"/>
-   <g fill="#0f3f22"><use href="#tr" x="60" y="282"/><use href="#tr" x="96" y="268"/><use href="#tr" x="300" y="226"/><use href="#tr" x="336" y="214"/><use href="#tr" x="600" y="262"/><use href="#tr" x="574" y="276"/></g>
-   <path d="M0 330L140 290 260 320 400 280 520 310 640 290V400H0Z" fill="#0d3a1f"/>
-   <path d="M40 380C130 350 150 300 230 296S330 330 390 262 470 200 540 214" fill="none" stroke="#f3e2b8" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
-   <g font-size="15" font-weight="700" fill="#fff" font-family="Noto Sans TC,sans-serif">
-    <g transform="translate(130 352)"><circle r="12" fill="#f0b14a"/><circle r="20" fill="none" stroke="#f0b14a" opacity=".5"/><text x="-26" y="-26">智安領航站</text></g>
-    <g transform="translate(232 296)"><circle r="12" fill="#f0b14a"/><circle r="20" fill="none" stroke="#f0b14a" opacity=".5"/><text x="-40" y="-26">公務好好用工具箱</text></g>
-    <g transform="translate(388 264)"><circle r="12" fill="#f0b14a"/><circle r="20" fill="none" stroke="#f0b14a" opacity=".5"/><text x="-34" y="-26">業務 AI 小幫手</text></g>
-    <g transform="translate(540 214)"><circle r="11" fill="none" stroke="#f3e2b8" stroke-width="3" stroke-dasharray="4 4"/><text x="-58" y="-24" fill="#cfe3d4">下一站：你的提案</text></g>
-   </g>
-  </svg></div>
  </div>
 </div>
 </header>
@@ -122,7 +107,7 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
 .tnav{padding:0 max(5vw,16px)}.tnav .in{display:flex;gap:6px;overflow-x:auto;padding:10px 0}
 .tnav a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:5px 14px;font-size:15px;background:var(--bg)}.tnav a:hover{border-color:var(--moss);color:var(--moss)}
 @media(max-width:900px){.dash{grid-template-columns:1fr}}
-@media(max-width:820px){.hero .scene{display:none}.hero p{margin-bottom:16px}}
+@media(max-width:820px){.hero p{margin-bottom:16px}}
 </style>
 <section class="band" id="home" data-v="home"><div class="in">
  <div class="dash">
@@ -727,7 +712,6 @@ drawMx();
 $('#calc').addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;const k=b.parentNode.dataset.k;rsel[k]=rsel[k]===b.dataset.val?'':b.dataset.val;drawMx()});
 
 // 首頁儀表板與分頁
-$('#hstat').innerHTML=[[LIVE.length+BOTS.length,'項上線服務'],[PR.length,'個提示詞範本'],[LIB.length,'項應用構想'],[RK.done,'案風險評估']].map(([n,s])=>`<span><b>${n}</b>${s}</span>`).join('');
 $('#dLive').textContent=LIVE.length+BOTS.length;$('#dSite').textContent=LIVE.length;$('#dBot').textContent=BOTS.length;
 $('#dLiveL').innerHTML=[...LIVE,...BOTS].map(s=>`<li>${s.t}</li>`).join('');
 $('#dRk1').textContent=RK.done;$('#dRk2').textContent=RK.ab;$('#dRk3').textContent=RK.pend;
@@ -784,6 +768,7 @@ let tf='全部';const drawS=()=>{$('#tFil').innerHTML=['全部',...names].map(n=
 drawS();$('#tFil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tf=b.dataset.t;drawS()});
 $('#dT1').textContent=TOOLS.length;$('#dT2').textContent=names.length;$('#dT3').textContent=next?days(next):'—';
 $('#dT4').innerHTML=names.map(n=>`${n} ${by[n].length} 席`).join('、')+'。最近到期：<b style="color:var(--ink)">'+fmt(next)+'</b>。';}
+$('#hstat').innerHTML=[[LIVE.length+BOTS.length,'項上線服務'],[PR.length,'個提示詞範本'],[LIB.length,'項應用構想'],[RK.done,'案風險評估'],[TOOLS.length,'席 AI 工具']].map(([n,s])=>`<span><b>${n}</b>${s}</span>`).join('');
 // 搜尋
 const IDX=[...LIVE.map(s=>({t:s.t,d:s.d+' '+s.f.join(' ')+' '+s.k,h:s.u,w:'已上線服務',x:1})),...BOTS.map(s=>({t:s.t,d:s.d+' '+s.k+' 小幫手 機器人 AI',h:s.u,w:'業務 AI 小幫手',x:1})),
  ...PR.map(p=>({t:'範本：'+p.t,d:p.p+' '+p.c+' 提示詞',h:'#prompts',w:'提示詞範本'})),...LIB.map(o=>({t:o.t,d:o.how+' '+o.a.map(a=>AREA[a]).join(' '),h:o.live||'#ideas',w:o.live?'業務 AI 小幫手':'AI 應用產生器',x:!!o.live})),
