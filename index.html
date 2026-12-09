@@ -450,6 +450,7 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
  <div class="sub2" id="sovereign"><h3>主權 AI 訓練語料釋出</h3><span style="color:var(--mute);font-size:14px">農業部 115.09.22 農資字第 1150152668 號函</span></div>
  <p style="margin:0 0 12px;max-width:62em">行政院 115.6.23「國家人工智慧戰略特別委員會」把「擴大 AI 訓練語料釋出」列為優先任務。各部會配合數位發展部「建構臺灣主權 AI 訓練語料庫行動計畫」，盤點並釋出可供 AI 訓練、具臺灣文化價值的高品質文本語料。本署 115.9.23 請各組室、分署、處盤點，115.10.07 奉核後，把語料盤點調查表回復農業部。</p>
  <div class="rk-kpi" id="cpKpi"></div>
+ <p style="margin:-14px 0 22px;font-size:14px;color:var(--mute);max-width:62em">Token 數換算：繁體中文在 GPT、Llama 3 等常見分詞器中，每個字約切成 1.0～1.5 個 token（含標點），本頁以每字 1.25 token 估算，3,200 萬字約為 4,000 萬 token。實際數量依訓練所用分詞器而定，正式提報前可用目標模型的分詞器實測抽樣檔案。</p>
  <div class="sys2">
   <div>
    <h3 style="font-size:16px">盤點範圍：臺灣主權 AI 訓練語料庫十大文本資料類型</h3>
@@ -702,7 +703,7 @@ const CORPUS=[["本署", "委託研究報告（企劃相關）", "民國112年�
 {const by={};CORPUS.forEach(r=>(by[r[0]]=by[r[0]]||[]).push(r));
 $('#cps').innerHTML=Object.entries(by).map(([u,l])=>`<details><summary>${u}<small>${l.length} 項</small></summary><ul>${l.map(r=>`<li><b>${r[1]}<span class="lic ${r[5]==='主權'?'s':'o'}">${r[5]}</span></b><span>${r[2]}｜${r[3]}｜${r[4]}</span></li>`).join('')}</ul></details>`).join('');
 const nS=CORPUS.filter(r=>r[5]==='主權').length;
-$('#cpKpi').innerHTML=[[CORPUS.length,'可釋出語料項目'],[Object.keys(by).length,'來源單位'],[nS,'採主權 AI 訓練語料授權'],[CORPUS.length-nS,'採政府資料開放授權'],['約 3,200 萬','可估算字數（另 4 項無法估算）']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');}
+$('#cpKpi').innerHTML=[[CORPUS.length,'可釋出語料項目'],[Object.keys(by).length,'來源單位'],[nS,'採主權 AI 訓練語料授權'],[CORPUS.length-nS,'採政府資料開放授權'],['約 3,200 萬','可估算字數（另 4 項無法估算）'],['約 4,000 萬','估算 token 數（約 3,200 萬～4,800 萬）']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');}
 const MX={非常嚴重:{高:'甲',中:'甲',低:'乙'},嚴重:{高:'甲',中:'乙',低:'丙'},一般:{高:'乙',中:'丙',低:'丙'}};
 const MEAS=[['3.1','人類監督保留：保留人為介入與最終覆核，不得完全由 AI 自動裁決'],['3.2','透明標示：於顯著處標示「本內容由人工智慧輔助／生成」'],['3.3','明確警語：明確標示注意事項或警語'],['3.4','建立救濟機制：提供申訴管道、決策解釋與權益救濟流程'],['3.5','強化防護：在採購契約或規格中加重資安、資料治理與防範偏見要求']];
 const rsel={s:'',p:''};
