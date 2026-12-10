@@ -105,6 +105,15 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
 .sub6 a{display:block;background:var(--bg);border-radius:10px;padding:10px 12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px}.sub6 a small{display:block;font-weight:400;color:var(--mute);font-size:13px}.sub6 a:hover{background:var(--leaf);color:var(--moss)}
 .dc .more{margin-top:auto;font-weight:700;color:var(--moss)}
 .crumb{background:var(--card);border-bottom:1px solid var(--line)}#risk div[data-sv]{display:none}body[data-sv=ov] #risk div[data-sv=ov],body[data-sv=assess] #risk div[data-sv=assess],body[data-sv=control] #risk div[data-sv=control],body[data-sv=sov] #risk div[data-sv=sov]{display:block}
+.dc .hl{text-decoration:none;color:inherit}.dc .hl:hover h3{color:var(--moss)}.dc a.more{text-decoration:none}.dc a.more:hover{text-decoration:underline}
+.subx{border-top:1px solid var(--line);padding-top:4px}
+.subx summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700;color:var(--ink);border-radius:8px}
+.subx summary::-webkit-details-marker{display:none}
+.subx summary small{font-weight:400;color:var(--mute);font-size:14px}
+.subx summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2.5px solid var(--moss);border-bottom:2.5px solid var(--moss);transform:rotate(45deg);transition:transform .2s;margin-right:6px}
+.subx[open] summary::after{transform:rotate(-135deg)}
+.subx summary:hover{color:var(--moss)}.subx .sub6{margin:6px 0 4px}
+.dtog{display:flex;justify-content:flex-end;margin-bottom:10px}.dtog button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 14px;min-height:40px;font-size:14px;color:var(--moss);font-weight:700}
 .rk-dash{margin-top:4px}.rk-dash .dc p b{font-weight:700}
 .crumb{padding:0 max(5vw,16px)}.crumb .in{padding:12px 0;display:flex;gap:8px;align-items:center;font-size:15px}
 .crumb a{text-decoration:none;font-weight:700}.crumb span{color:var(--mute)}
@@ -115,18 +124,26 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
 @media(max-width:820px){.hero p{margin-bottom:16px}}
 </style>
 <section class="band" id="home" data-v="home"><div class="in">
+ <div class="dtog"><button type="button" id="dAll">全部展開</button></div>
  <div class="dash">
-  <a class="dc" href="#live"><div class="hd"><span class="no">1</span><h3>已上線服務</h3></div>
+  <div class="dc"><a class="hl" href="#live"><div class="hd"><span class="no">1</span><h3>已上線服務</h3></div></a>
    <div class="kp"><div><b id="dLive">0</b><span>可用服務</span></div><div><b id="dSite">0</b><span>站點</span></div><div><b id="dBot">0</b><span>AI 小幫手</span></div></div>
-   <ul class="dl" id="dLiveL"></ul><span class="more">查看全部服務 →</span></a>
-  <a class="dc" href="#risk"><div class="hd"><span class="no">2</span><h3>AI 風險評估／內控／主權</h3></div>
+   <details class="subx" data-k="live"><summary>子功能<small id="dLiveN"></small></summary><div class="sub6" id="dLiveL"></div></details>
+   <a class="more" href="#live">查看全部服務 →</a></div>
+  <div class="dc"><a class="hl" href="#risk"><div class="hd"><span class="no">2</span><h3>AI 風險評估／內控／主權</h3></div></a>
    <div class="kp"><div><b id="dRk1">0</b><span>已完成評估</span></div><div><b id="dRk2">0</b><span>甲、乙類</span></div><div><b id="dRk3">0</b><span>待確認</span></div></div>
-   <p>依 AI 基本法第 19 條與農業部內控管理要點辦理。下個期限 <b style="color:var(--ink)">116.01.14</b>：訂定使用規範或內控機制。</p><p style="margin:0;font-size:15px;color:var(--mute)">主權 AI：已盤點可釋出訓練語料 <b style="color:var(--ink)">38</b> 項。</p><span class="more">查看評估、內控與主權 AI →</span></a>
+   <p>依 AI 基本法第 19 條與農業部內控管理要點辦理。下個期限 <b style="color:var(--ink)">116.01.14</b>：訂定使用規範或內控機制。</p>
+   <details class="subx" data-k="risk"><summary>子功能<small>3 項</small></summary><div class="sub6"><a href="#risk-assess">風險評估<small>系統評估結果與類別試算</small></a><a href="#risk-control">內控<small>應配合事項與辦理情形</small></a><a href="#risk-sov">主權 AI<small>已盤點可釋出語料 38 項</small></a></div></details>
+   <a class="more" href="#risk">查看評估、內控與主權 AI →</a></div>
   <div class="dc"><div class="hd"><span class="no">3</span><h3>AI 應用與學習</h3></div>
-   <div class="sub6"><a href="#prompts">提示詞範本<small id="dPr"></small></a><a href="#ideas">應用產生器<small id="dId"></small></a><a href="#check">使用紅綠燈<small>資料能不能丟給 AI</small></a><a href="#learn">學習資源<small>四階段學習路徑</small></a><a href="#rules">使用規範<small>可以與不要這樣做</small></a><a href="#propose">我要提案<small>把需求交給資訊科</small></a></div></div>
-  <a class="dc" href="#aitools"><div class="hd"><span class="no">4</span><h3>AI 工具狀況</h3></div>
+   <p>提示詞範本、應用產生器、使用紅綠燈與學習資源，幫同仁把 AI 用在日常業務。</p>
+   <details class="subx" data-k="learn"><summary>子功能<small>6 項</small></summary><div class="sub6"><a href="#prompts">提示詞範本<small id="dPr"></small></a><a href="#ideas">應用產生器<small id="dId"></small></a><a href="#check">使用紅綠燈<small>資料能不能丟給 AI</small></a><a href="#learn">學習資源<small>四階段學習路徑</small></a><a href="#rules">使用規範<small>可以與不要這樣做</small></a><a href="#propose">我要提案<small>把需求交給資訊科</small></a></div></details>
+   <a class="more" href="#prompts">從提示詞範本開始 →</a></div>
+  <div class="dc"><a class="hl" href="#aitools"><div class="hd"><span class="no">4</span><h3>AI 工具狀況</h3></div></a>
    <div class="kp"><div><b id="dT1">0</b><span>授權席次</span></div><div><b id="dT2">0</b><span>工具</span></div><div><b id="dT3">—</b><span>天後最近到期</span></div></div>
-   <p id="dT4">本署採購的 ChatGPT、Gamma、Google Workspace 等 AI 工具，席次分布與續約時程。</p><span class="more">查看工具狀況 →</span></a>
+   <p id="dT4">本署採購的 ChatGPT、Gamma、Google Workspace 等 AI 工具，席次分布與續約時程。</p>
+   <details class="subx" data-k="tools"><summary>子功能<small>4 項</small></summary><div class="sub6"><a href="#tCards">工具總覽<small>各工具席次與到期</small></a><a href="#tFinds">重點發現與建議<small>續約與調整建議</small></a><a href="#tMtx">各單位席次分布<small>單位 × 工具</small></a><a href="#tFil">授權明細<small>姓名遮罩・帳號不公開</small></a></div></details>
+   <a class="more" href="#aitools">查看工具狀況 →</a></div>
  </div>
 </div></section>
 <nav class="crumb" data-v="live risk tools aitools" aria-label="目前位置"><div class="in"><a href="#top">← 首頁</a><span>/</span><b id="crumbT"></b><span id="crumbS" hidden></span></div></nav>
@@ -719,7 +736,11 @@ $('#calc').addEventListener('click',e=>{const b=e.target.closest('.seg button');
 
 // 首頁儀表板與分頁
 $('#dLive').textContent=LIVE.length+BOTS.length;$('#dSite').textContent=LIVE.length;$('#dBot').textContent=BOTS.length;
-$('#dLiveL').innerHTML=[...LIVE,...BOTS].map(s=>`<li>${s.t}</li>`).join('');
+$('#dLiveL').innerHTML=[...LIVE,...BOTS].map(s=>`<a href="${s.u}" target="_blank" rel="noopener">${s.t}<small>${BOTS.includes(s)?'AI 小幫手・另開新頁':'站點・另開新頁'}</small></a>`).join('');$('#dLiveN').textContent=(LIVE.length+BOTS.length)+' 項';
+{const DK='forestAiPortal.subx',ds=[...document.querySelectorAll('#home .subx')];let st={};try{st=JSON.parse(localStorage.getItem(DK)||'{}')}catch(e){}
+ ds.forEach(d=>{if(st[d.dataset.k])d.open=true;d.addEventListener('toggle',()=>{st[d.dataset.k]=d.open;try{localStorage.setItem(DK,JSON.stringify(st))}catch(e){}syncAll()})});
+ const syncAll=()=>{$('#dAll').textContent=ds.every(d=>d.open)?'全部收合':'全部展開'};syncAll();
+ $('#dAll').addEventListener('click',()=>{const o=!ds.every(d=>d.open);ds.forEach(d=>d.open=o)})}
 $('#dRk1').textContent=RK.done;$('#dRk2').textContent=RK.ab;$('#dRk3').textContent=RK.pend;
 $('#dPr').textContent=`${PR.length} 個範本`;$('#dId').textContent=`${LIB.length} 項構想`;
 const VT={live:'已上線服務',risk:'AI 風險評估／內控／主權',tools:'AI 應用與學習',aitools:'AI 工具狀況'};
