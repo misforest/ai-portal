@@ -106,7 +106,7 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
 .dc .more{margin-top:auto;font-weight:700;color:var(--moss)}
 .crumb{background:var(--card);border-bottom:1px solid var(--line)}#risk div[data-sv]{display:none}body[data-sv=ov] #risk div[data-sv=ov],body[data-sv=assess] #risk div[data-sv=assess],body[data-sv=control] #risk div[data-sv=control],body[data-sv=sov] #risk div[data-sv=sov]{display:block}
 .dc .hl{text-decoration:none;color:inherit}.dc .hl:hover h3{color:var(--moss)}.dc a.more{text-decoration:none}.dc a.more:hover{text-decoration:underline}
-.subx{border-top:1px solid var(--line);padding-top:4px}
+.subx{border-top:1px solid var(--line);padding-top:12px}.subh{font-weight:700;display:flex;gap:8px;align-items:baseline;margin-bottom:4px}.subh small{font-weight:400;color:var(--mute);font-size:14px}
 .subx summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700;color:var(--ink);border-radius:8px}
 .subx summary::-webkit-details-marker{display:none}
 .subx summary small{font-weight:400;color:var(--mute);font-size:14px}
@@ -141,28 +141,21 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
 @media(max-width:820px){.hero p{margin-bottom:16px}}
 </style>
 <section class="band" id="home" data-v="home"><div class="in">
- <div class="dtog"><button type="button" id="dAll">全部展開</button></div>
  <div class="dash">
   <div class="dc"><a class="hl" href="#maiagent"><div class="hd"><span class="no">1</span><h3>MaiAgent 專區</h3></div></a>
    <div class="viz2" id="vMai"></div>
-   <details class="subx" open data-k="mai"><summary>子功能<small>3 項</small></summary><div class="sub6"><a href="https://admin.maiagent.ai/login?redirect=/ai/bot" target="_blank" rel="noopener">平台入口<small>MaiAgent 管理後台・另開新頁</small></a><a href="#mai-bots">實際應用服務<small id="dBotN"></small></a><a href="#mai-ref">其他參考資源<small>本署共用區資料夾</small></a></div></details>
+   <div class="subx"><div class="subh">子功能<small>3 項</small></div><div class="sub6"><a href="https://admin.maiagent.ai/login?redirect=/ai/bot" target="_blank" rel="noopener">平台入口<small>MaiAgent 管理後台・另開新頁</small></a><a href="#mai-bots">實際應用服務<small id="dBotN"></small></a><a href="#mai-ref">其他參考資源<small>本署共用區資料夾</small></a></div></div>
    <a class="more" href="#maiagent">前往 MaiAgent 專區 →</a></div>
   <div class="dc"><a class="hl" href="#apps"><div class="hd"><span class="no">2</span><h3>其他應用專區</h3></div></a>
    <div class="viz2" id="vApps"></div>
-   <details class="subx" open data-k="apps"><summary>子功能<small id="dAppN"></small></summary><div class="sub6" id="dAppL"></div></details>
+   <div class="subx"><div class="subh">子功能<small id="dAppN"></small></div><div class="sub6" id="dAppL"></div></div>
    <a class="more" href="#apps">前往其他應用專區 →</a></div>
   <div class="dc"><div class="hd"><span class="no">3</span><h3>AI 應用與學習</h3></div>
    <div class="viz1" id="vLearn"></div>
    <p>提示詞範本、應用產生器、使用紅綠燈與學習資源，幫同仁把 AI 用在日常業務。</p>
-   <details class="subx" open data-k="learn"><summary>子功能<small>6 項</small></summary><div class="sub6"><a href="#prompts">提示詞範本<small id="dPr"></small></a><a href="#ideas">應用產生器<small id="dId"></small></a><a href="#check">使用紅綠燈<small>資料能不能丟給 AI</small></a><a href="#learn">學習資源<small>四階段學習路徑</small></a><a href="#rules">使用規範<small>可以與不要這樣做</small></a><a href="#propose">我要提案<small>把需求交給資訊科</small></a></div></details>
+   <div class="subx"><div class="subh">子功能<small>6 項</small></div><div class="sub6"><a href="#prompts">提示詞範本<small id="dPr"></small></a><a href="#ideas">應用產生器<small id="dId"></small></a><a href="#check">使用紅綠燈<small>資料能不能丟給 AI</small></a><a href="#learn">學習資源<small>四階段學習路徑</small></a><a href="#rules">使用規範<small>可以與不要這樣做</small></a><a href="#propose">我要提案<small>把需求交給資訊科</small></a></div></div>
    <a class="more" href="#prompts">從提示詞範本開始 →</a></div>
  </div>
-<style>
-.mvb{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--sun);border-radius:14px;padding:16px 20px}
-.mvb p{margin:0;flex:1 1 26em;color:var(--mute);font-size:15px}.mvb p b{color:var(--ink)}
-.mvb nav{display:flex;flex-wrap:wrap;gap:8px}.mvb a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--leaf);color:var(--moss);font-weight:700;text-decoration:none}.mvb a:hover{background:var(--forest);color:#fff}
-</style>
- <div class="mvb"><p><b>AI 風險評估／內控／主權</b>與<b>AI 工具狀況</b>已移到林保署 MIS 入口網，由資訊科集中維護。</p><nav><a href="https://misforest.github.io/mis-portal/#risk" target="_blank" rel="noopener">AI 風險評估／內控／主權 ↗</a><a href="https://misforest.github.io/mis-portal/#aitools" target="_blank" rel="noopener">AI 工具狀況 ↗</a></nav></div>
 </div></section>
 <nav class="crumb" data-v="maiagent apps tools" aria-label="目前位置"><div class="in"><a href="#top">← 首頁</a><span>/</span><b id="crumbT"></b><span id="crumbS" hidden></span></div></nav>
 <nav class="tnav" id="tools" data-v="tools" aria-label="AI 應用與學習"><div class="in"><a href="#prompts">提示詞範本</a><a href="#ideas">應用產生器</a><a href="#check">使用紅綠燈</a><a href="#learn">學習資源</a><a href="#rules">使用規範</a><a href="#propose">我要提案</a></div></nav>
@@ -514,10 +507,6 @@ $('#vMai').innerHTML=`<div class="vtop"><b>${BOTS.length}</b><span>個 AI 小幫
 $('#vApps').innerHTML=`<div class="vtop"><b>${LIVE.length}</b><span>個自建網站工具</span></div>`+LIVE.map(s=>`<a class="vrow" href="${s.u}" target="_blank" rel="noopener"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${s.i}</svg></span><span><b>${s.t}</b><small>${s.d}</small></span><em>前往 →</em></a>`).join('');
 $('#dBotN').textContent=BOTS.map(s=>s.t.replace(/ ?AI ?小幫手$/,'')).join('、');
 $('#dAppN').textContent=LIVE.length+' 項';$('#dAppL').innerHTML=LIVE.map(s=>`<a href="${s.u}" target="_blank" rel="noopener">${s.t}<small>${s.f.slice(0,2).join('；')}</small></a>`).join('');}
-{const DK='forestAiPortal.subx',ds=[...document.querySelectorAll('#home .subx')];let st={};try{st=JSON.parse(localStorage.getItem(DK)||'{}')}catch(e){}
- ds.forEach(d=>{d.open=st[d.dataset.k]!==false;d.addEventListener('toggle',()=>{st[d.dataset.k]=d.open;try{localStorage.setItem(DK,JSON.stringify(st))}catch(e){}syncAll()})});
- const syncAll=()=>{$('#dAll').textContent=ds.every(d=>d.open)?'全部收合':'全部展開'};syncAll();
- $('#dAll').addEventListener('click',()=>{const o=!ds.every(d=>d.open);ds.forEach(d=>d.open=o)})}
 $('#dPr').textContent=`${PR.length} 個範本`;$('#dId').textContent=`${LIB.length} 項構想`;
 
 const VT={maiagent:'MaiAgent 專區',apps:'其他應用專區',tools:'AI 應用與學習'};
@@ -544,7 +533,7 @@ $('#hstat').innerHTML=[[LIVE.length+BOTS.length,'項上線服務'],[PR.length,'�
 // 搜尋
 const IDX=[...LIVE.map(s=>({t:s.t,d:s.d+' '+s.f.join(' ')+' '+s.k,h:s.u,w:'其他應用專區',x:1})),...BOTS.map(s=>({t:s.t,d:s.d+' '+s.k+' 小幫手 機器人 AI',h:s.u,w:'MaiAgent 專區',x:1})),{t:'MaiAgent 平台入口',d:'MaiAgent 管理平台 後台 登入 建置 知識庫 小幫手',h:'https://admin.maiagent.ai/login?redirect=/ai/bot',w:'MaiAgent 專區',x:1},{t:'MaiAgent 其他參考資源',d:'共用區 N: 001共用彙整區 林業保育AI業務諮詢平台 知識庫 建置 規範',h:'#mai-ref',w:'MaiAgent 專區'},
  ...PR.map(p=>({t:'範本：'+p.t,d:p.p+' '+p.c+' 提示詞',h:'#prompts',w:'提示詞範本'})),...LIB.map(o=>({t:o.t,d:o.how+' '+o.a.map(a=>AREA[a]).join(' '),h:o.live||'#ideas',w:o.live?'業務 AI 小幫手':'AI 應用產生器',x:!!o.live})),
- {t:'資料可以丟給 AI 嗎？',d:'個資 機密 去識別 紅綠燈',h:'#check',w:'使用紅綠燈'},...LR.map(l=>({t:l.t,d:l.d+' 課程 學習',h:l.u,w:'學習資源',x:1})),{t:'AI 風險評估／內控／主權（已移至 MIS 入口網）',d:'主權AI 語料 風險評估 檢核表 內控 內控管理要點 AI基本法 第19條 第16條 甲類 乙類 丙類 人類監督 透明標示 數位部 檢核系統 黑熊 林火 材積',h:'https://misforest.github.io/mis-portal/#risk',w:'MIS 入口網',x:1},{t:'AI 工具狀況（已移至 MIS 入口網）',d:'AI工具 ChatGPT Gamma Google Workspace GWS Canva 授權 席次 續約 到期 採購',h:'https://misforest.github.io/mis-portal/#aitools',w:'MIS 入口網',x:1},{t:'使用規範與須知',d:'規範 指引 法規 公文 民意信箱',h:'#rules',w:'使用規範'}];
+ {t:'資料可以丟給 AI 嗎？',d:'個資 機密 去識別 紅綠燈',h:'#check',w:'使用紅綠燈'},...LR.map(l=>({t:l.t,d:l.d+' 課程 學習',h:l.u,w:'學習資源',x:1})),{t:'使用規範與須知',d:'規範 指引 法規 公文 民意信箱',h:'#rules',w:'使用規範'}];
 const search=q=>{q=q.trim();const r=$('#res');if(!q){r.classList.remove('show');return}
  const ws=q.toLowerCase().split(/\s+/),hit=IDX.filter(o=>ws.every(w=>(o.t+o.d).toLowerCase().includes(w)));
  $('#resT').textContent=hit.length?`「${q}」找到 ${hit.length} 筆`:`「${q}」沒有符合的項目，試試「新聞」「公文」「造林」`;
