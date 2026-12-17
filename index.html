@@ -112,7 +112,7 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
 .subx summary small{font-weight:400;color:var(--mute);font-size:14px}
 .subx summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2.5px solid var(--moss);border-bottom:2.5px solid var(--moss);transform:rotate(45deg);transition:transform .2s;margin-right:6px}
 .subx[open] summary::after{transform:rotate(-135deg)}
-.subx summary:hover{color:var(--moss)}.subx .sub6{margin:6px 0 4px}
+.subx summary:hover{color:var(--moss)}.subx .sub6{margin:6px 0 4px}.sub6 a.zg{background:var(--leaf);color:var(--moss)}
 .dtog{display:flex;justify-content:flex-end;margin-bottom:10px}.dtog button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 14px;min-height:40px;font-size:14px;color:var(--moss);font-weight:700}
 .viz{display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;align-items:center;background:var(--bg);border-radius:12px;padding:14px 16px}
 .viz svg{width:132px;height:132px;display:block}.viz .tot{font:900 30px/1 "Noto Sans TC",sans-serif;fill:var(--ink)}.viz .tl{font-size:12px;fill:var(--mute)}
@@ -172,14 +172,36 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
 .svc ul{margin:0;padding-left:1.1em;color:var(--mute);font-size:15px}
 .svc .go{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:10px;background:var(--forest);color:#fff;text-decoration:none;font-weight:700;padding:0 16px;align-self:flex-start}
 .svc .go:hover{background:#1a6338}.svc .ic{width:44px;height:44px;border-radius:12px;background:var(--leaf);display:grid;place-items:center;flex:none}
+.zjump{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 20px}.zjump a{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 16px;min-height:40px;display:inline-flex;align-items:center;text-decoration:none;color:var(--moss);font-weight:700}.zjump a:hover{background:var(--leaf)}
+.zone{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px);margin-bottom:22px}
+.zh{display:flex;gap:14px;align-items:center;padding-bottom:16px;border-bottom:2px solid var(--moss);margin-bottom:6px}.zh h3{font-size:24px;font-weight:900}.zh p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.zi{width:52px;height:52px;border-radius:14px;background:var(--forest);color:#fff;display:grid;place-items:center;flex:none}.zi.sm{width:42px;height:42px;border-radius:11px;background:var(--leaf);color:var(--moss)}
+.zt{display:flex;align-items:center;gap:10px;font-size:17px;margin:22px 0 12px}.zt b{width:26px;height:26px;border-radius:8px;background:var(--sun);color:#3a2600;display:grid;place-items:center;font-size:14px;flex:none}.zt small{font-weight:400;color:var(--mute);font-size:14px}
+.plat{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between;background:var(--forest);color:#eef6f0;border-radius:14px;padding:18px 20px}.plat b{display:block;font-size:18px;color:#fff}.plat span{font-size:15px;color:#cfe3d4;max-width:48em;display:block}
+.plat .go{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:10px;background:var(--sun);color:#3a2600;font-weight:900;text-decoration:none;white-space:nowrap}.plat .go:hover{filter:brightness(1.05)}
+.zone .svc{background:var(--bg)}
+.refc{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--bg)}.refc:hover{border-color:var(--moss);background:var(--leaf)}
+.refc b{display:block}.refc small{display:block;color:var(--mute);font-size:14px;margin-top:2px}.refc em{font-style:normal;font-weight:700;color:var(--moss);white-space:nowrap;margin-left:auto}
+@media(max-width:600px){.refc{flex-wrap:wrap}.refc em{margin-left:56px}}
 .sub2{margin:34px 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid var(--moss);padding-bottom:6px}
 </style>
 <section class="band" id="live" data-v="live"><div class="in">
  <h2>已上線服務</h2>
- <p class="lead">本署自建、可直接使用的站點與業務 AI 小幫手。點「前往」會另開新頁。</p>
- <div class="cards" id="liveC"></div>
- <div class="sub2"><h3>業務 AI 小幫手</h3><span style="color:var(--mute);font-size:14px">MaiAgent 對話機器人，點選即可開始提問</span></div>
- <div class="cards" id="botC"></div>
+ <p class="lead">分為「MaiAgent 專區」與「應用專區」。所有連結都會另開新頁。</p>
+ <div class="zjump"><a href="#maiagent">MaiAgent 專區</a><a href="#apps">應用專區</a></div>
+ <div class="zone" id="maiagent">
+  <div class="zh"><span class="zi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><div><h3>MaiAgent 專區</h3><p>本署以 MaiAgent 平台建置的業務 AI 小幫手，依各業務知識庫回答問題。</p></div></div>
+  <h4 class="zt"><b>1</b>平台入口</h4>
+  <div class="plat"><div><b>MaiAgent 管理平台</b><span>建置與管理 AI 小幫手、知識庫的後台。本署使用帳號有限，新增小幫手或知識庫請洽資訊管理科協助匯入。</span></div><a class="go" href="https://admin.maiagent.ai/login?redirect=/ai/bot" target="_blank" rel="noopener">登入平台 →</a></div>
+  <h4 class="zt"><b>2</b>實際應用服務<small id="botN"></small></h4>
+  <div class="cards" id="botC"></div>
+  <h4 class="zt"><b>3</b>其他參考資源</h4>
+  <a class="refc" href="https://docs.google.com/document/d/1vMYvUgtOVOQpjbxPrMVJQgO4bqYZYEJqioo_pLGtqpY/edit?usp=sharing" target="_blank" rel="noopener"><span class="zi sm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><span><b>林業署應用 MaiAgent AI 小幫手說明</b><small>1141218 農業部課程「生成式 AI 應用於林業資訊資源整合」：小幫手清單、資料管理結構、知識庫建置規範、AI 助理建置流程與測試回報方式</small></span><em>Google 文件 →</em></a>
+ </div>
+ <div class="zone" id="apps">
+  <div class="zh"><span class="zi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><div><h3>應用專區</h3><p>本署自建的網站工具，每天都用得到。</p></div></div>
+  <div class="cards" id="liveC"></div>
+ </div>
 </div></section>
 
 <style>
@@ -639,7 +661,7 @@ const LR=[
 $('#liveC').innerHTML=LIVE.map(s=>`<article class="svc main"><div class="top">${ico(s.i)}<span class="tag on">● 已上線</span></div><h3>${s.t}</h3><p style="margin:0">${s.d}</p><ul>${s.f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="go" href="${s.u}" target="_blank" rel="noopener">前往 ${s.t} →</a></article>`).join('');
 
 const BI='<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>';
-$('#botC').innerHTML=BOTS.map(s=>`<article class="svc main"><div class="top">${ico(BI)}<span class="tag on">● 已上線</span></div><h3>${s.t}</h3><p style="margin:0">${s.d}</p><a class="go" href="${s.u}" target="_blank" rel="noopener">開始對話 →</a></article>`).join('');
+$('#botN').textContent=BOTS.length+' 個 AI 小幫手';$('#botC').innerHTML=BOTS.map(s=>`<article class="svc main"><div class="top">${ico(BI)}<span class="tag on">● 已上線</span></div><h3>${s.t}</h3><p style="margin:0">${s.d}</p><a class="go" href="${s.u}" target="_blank" rel="noopener">開始對話 →</a></article>`).join('');
 // 提示詞
 const cats=['全部',...new Set(PR.map(p=>p.c))];let cur='全部';
 const drawP=()=>{$('#ptabs').innerHTML=cats.map(c=>`<button aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join('');
@@ -751,7 +773,7 @@ $('#calc').addEventListener('click',e=>{const b=e.target.closest('.seg button');
 
 // 首頁儀表板與分頁
 $('#dLive').textContent=LIVE.length+BOTS.length;$('#dSite').textContent=LIVE.length;$('#dBot').textContent=BOTS.length;
-$('#dLiveL').innerHTML=[...LIVE,...BOTS].map(s=>`<a href="${s.u}" target="_blank" rel="noopener">${s.t}<small>${BOTS.includes(s)?'AI 小幫手・另開新頁':'站點・另開新頁'}</small></a>`).join('');$('#dLiveN').textContent=(LIVE.length+BOTS.length)+' 項';
+$('#dLiveL').innerHTML=`<a class="zg" href="#maiagent">MaiAgent 專區<small>平台入口・${BOTS.length} 個小幫手・參考資源</small></a><a class="zg" href="#apps">應用專區<small>${LIVE.map(s=>s.t).join('、')}</small></a><a href="https://admin.maiagent.ai/login?redirect=/ai/bot" target="_blank" rel="noopener">MaiAgent 平台入口<small>管理後台・另開新頁</small></a>`+[...BOTS,...LIVE].map(s=>`<a href="${s.u}" target="_blank" rel="noopener">${s.t}<small>${BOTS.includes(s)?'MaiAgent 小幫手・另開新頁':'應用專區・另開新頁'}</small></a>`).join('');$('#dLiveN').textContent='2 個專區';
 {const DK='forestAiPortal.subx',ds=[...document.querySelectorAll('#home .subx')];let st={};try{st=JSON.parse(localStorage.getItem(DK)||'{}')}catch(e){}
  ds.forEach(d=>{d.open=st[d.dataset.k]!==false;d.addEventListener('toggle',()=>{st[d.dataset.k]=d.open;try{localStorage.setItem(DK,JSON.stringify(st))}catch(e){}syncAll()})});
  const syncAll=()=>{$('#dAll').textContent=ds.every(d=>d.open)?'全部收合':'全部展開'};syncAll();
@@ -813,7 +835,7 @@ $('#dT1').textContent=TOOLS.length;$('#dT2').textContent=names.length;$('#dT3').
 $('#dT4').innerHTML=names.map(n=>`${n} ${by[n].length} 席`).join('、')+'。最近到期：<b style="color:var(--ink)">'+fmt(next)+'</b>。';}
 {const C={site:'var(--forest)',bot:'var(--sun)'};const L=LIVE.length,B=BOTS.length,T=L+B,R=48,c=2*Math.PI*R;
  const seg=(v,off,col)=>`<circle r="${R}" cx="66" cy="66" fill="none" stroke="${col}" stroke-width="18" stroke-dasharray="${v/T*c-2} ${c}" stroke-dashoffset="${-off/T*c}" transform="rotate(-90 66 66)"/>`;
- $('#vLive').innerHTML=`<svg viewBox="0 0 132 132" role="img" aria-label="已上線服務 ${T} 項：站點 ${L}、AI 小幫手 ${B}"><circle r="${R}" cx="66" cy="66" fill="none" stroke="var(--line)" stroke-width="18"/>${seg(L,0,C.site)}${seg(B,L,C.bot)}<text class="tot" x="66" y="70" text-anchor="middle">${T}</text><text class="tl" x="66" y="90" text-anchor="middle">項服務</text></svg>
+ $('#vLive').innerHTML=`<svg viewBox="0 0 132 132" role="img" aria-label="已上線服務 ${T} 項：應用專區 ${L}、MaiAgent 小幫手 ${B}"><circle r="${R}" cx="66" cy="66" fill="none" stroke="var(--line)" stroke-width="18"/>${seg(L,0,C.site)}${seg(B,L,C.bot)}<text class="tot" x="66" y="70" text-anchor="middle">${T}</text><text class="tl" x="66" y="90" text-anchor="middle">項服務</text></svg>
  <ul class="vli">${[...LIVE.map(s=>[s.t,C.site]),...BOTS.map(s=>[s.t,C.bot])].map(([t,c])=>`<li><i style="background:${c}"></i>${t}</li>`).join('')}</ul>`;
  const pct=(a,t)=>t?a/t*100:0,bar=(arr,tot)=>`<div class="stk">${arr.filter(x=>x[1]).map(([l,v,c])=>`<i style="width:${pct(v,tot)}%;background:${c}" title="${l} ${v}"></i>`).join('')}</div><div class="lgd">${arr.map(([l,v,c])=>`<span><i style="background:${c}"></i>${l} <b>${v}</b></span>`).join('')}</div>`;
  const rk=[['甲、乙類',RK.ab,'var(--red)'],['丙類',RK.c,'var(--amb)'],['無須分類',RK.none,'var(--moss)'],['待確認',RK.pend,'#9aa79e']],rt=rk.reduce((a,x)=>a+x[1],0);
@@ -829,7 +851,7 @@ $('#dT4').innerHTML=names.map(n=>`${n} ${by[n].length} 席`).join('、')+'。最
  $('#vTools').innerHTML=`<div><div class="vh">各工具授權席次<small>${TOOLS.length} 席</small></div>${nm.map(n=>{const ex=[...new Set(by[n].map(r=>r[5]).filter(Boolean))].sort().find(d=>td(d)>=0);const dd=ex?td(ex):null;return `<div class="hb"><span>${n}</span><span class="t"><i style="width:${by[n].length/mx*100}%;background:${dd!==null&&dd<=60?'var(--amb)':'var(--moss)'}"></i></span><b>${by[n].length} 席</b></div>`}).join('')}<div class="lgd"><span><i style="background:var(--amb)"></i>60 天內有席次到期</span><span><i style="background:var(--moss)"></i>其他</span></div></div>`;}
 $('#hstat').innerHTML=[[LIVE.length+BOTS.length,'項上線服務'],[PR.length,'個提示詞範本'],[LIB.length,'項應用構想'],[RK.done,'案風險評估'],[TOOLS.length,'席 AI 工具']].map(([n,s])=>`<span><b>${n}</b>${s}</span>`).join('');
 // 搜尋
-const IDX=[...LIVE.map(s=>({t:s.t,d:s.d+' '+s.f.join(' ')+' '+s.k,h:s.u,w:'已上線服務',x:1})),...BOTS.map(s=>({t:s.t,d:s.d+' '+s.k+' 小幫手 機器人 AI',h:s.u,w:'業務 AI 小幫手',x:1})),
+const IDX=[...LIVE.map(s=>({t:s.t,d:s.d+' '+s.f.join(' ')+' '+s.k,h:s.u,w:'應用專區',x:1})),...BOTS.map(s=>({t:s.t,d:s.d+' '+s.k+' 小幫手 機器人 AI',h:s.u,w:'MaiAgent 專區',x:1})),{t:'MaiAgent 平台入口',d:'MaiAgent 管理平台 後台 登入 建置 知識庫 小幫手',h:'https://admin.maiagent.ai/login?redirect=/ai/bot',w:'MaiAgent 專區',x:1},{t:'林業署應用 MaiAgent AI 小幫手說明',d:'MaiAgent 參考資源 知識庫 建置規範 命名規則 測試回報 教育訓練',h:'https://docs.google.com/document/d/1vMYvUgtOVOQpjbxPrMVJQgO4bqYZYEJqioo_pLGtqpY/edit?usp=sharing',w:'MaiAgent 專區',x:1},
  ...PR.map(p=>({t:'範本：'+p.t,d:p.p+' '+p.c+' 提示詞',h:'#prompts',w:'提示詞範本'})),...LIB.map(o=>({t:o.t,d:o.how+' '+o.a.map(a=>AREA[a]).join(' '),h:o.live||'#ideas',w:o.live?'業務 AI 小幫手':'AI 應用產生器',x:!!o.live})),
  {t:'資料可以丟給 AI 嗎？',d:'個資 機密 去識別 紅綠燈',h:'#check',w:'使用紅綠燈'},...LR.map(l=>({t:l.t,d:l.d+' 課程 學習',h:l.u,w:'學習資源',x:1})),...CASES.map(c=>({t:c.t,d:c.u+' 風險評估 '+(c.lv==='無'?'無顯著風險':c.lv+'類'),h:'#risk-list',w:'AI 風險評估／內控／主權'})),{t:'造材後整堆原木智慧辨識材積（所管產業 AI 風險情境）',d:'第16條 目的事業 數位部 AI風險管理措施檢核系統 造林 林產 材積 非高風險',h:'#risk-industry',w:'AI 風險評估／內控／主權'},{t:'主權 AI 訓練語料釋出（38 項）',d:'主權AI 語料 訓練語料 授權條款 新聞稿 研究報告 出版品 數位發展部',h:'#sovereign',w:'AI 風險評估／內控／主權'},...CORPUS.map(r=>({t:r[1]+'（'+r[0]+'）',d:'主權AI 語料 '+r[2]+' '+r[5],h:'#sovereign',w:'AI 風險評估／內控／主權'})),{t:'AI 工具狀況',d:'AI工具 ChatGPT Gamma Google Workspace GWS Canva 授權 席次 續約 到期 採購',h:'#aitools',w:'AI 工具狀況'},{t:'AI 風險評估／內控／主權',d:'主權AI 語料 風險評估 檢核表 內控 內控管理要點 AI基本法 第19條 甲類 乙類 丙類 人類監督 透明標示 救濟 年度評估',h:'#risk',w:'AI 風險評估／內控／主權'},{t:'使用規範與須知',d:'規範 指引 法規 公文 民意信箱',h:'#rules',w:'使用規範'}];
 const search=q=>{q=q.trim();const r=$('#res');if(!q){r.classList.remove('show');return}
