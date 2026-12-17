@@ -626,7 +626,7 @@ const KEY='forestAiPortal.props';let mine=[];try{mine=JSON.parse(localStorage.ge
 const drawM=()=>{$('#mine').innerHTML=mine.length?mine.slice(-5).reverse().map(m=>`<div><b>${esc(m.c)}｜${esc(m.u||'未填單位')}</b><br><small>${esc(m.at)}${m.id?'・'+esc(m.id):'・未上傳'}</small><p style="margin:4px 0 0">${esc(m.w.slice(0,60))}</p></div>`).join(''):'<div style="color:var(--mute)">還沒有提案。</div>'};drawM();
 ['pu','pc','pp','pw'].forEach(id=>{try{const v=localStorage.getItem(KEY+'.'+id);if(v)$('#'+id).value=v}catch(e){}$('#'+id).addEventListener('input',()=>{try{localStorage.setItem(KEY+'.'+id,$('#'+id).value)}catch(e){}})});
 // 雲端提案：PROP_API 填入 Apps Script 網頁應用程式網址（…/exec）
-const PROP_API='';
+const PROP_API='https://script.google.com/macros/s/AKfycby_Ifd_jsgdW2c5qnw259Abaxt6-Zy5pgLIBj_E11-Jx8eyjljGUxLNlq9j5BAipgLH/exec';
 $('#pform').addEventListener('submit',async e=>{e.preventDefault();const m={u:$('#pu').value.trim(),c:$('#pc').value,p:$('#pp').value.trim(),w:$('#pw').value.trim()};
  if(!m.p||!m.w){$('#pmsg').textContent='請填寫「想解決的問題」與「希望 AI 幫忙做什麼」。';return}
  const d=new Date();m.at=`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
