@@ -470,6 +470,8 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
 .pf textarea{min-height:110px;resize:vertical}
 .pf .btn{min-height:46px;border:0;border-radius:10px;background:var(--forest);color:#fff;font-weight:900}
 .mine{display:grid;gap:8px}.mine div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}.mine small{color:var(--mute)}
+.prow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.req{color:var(--red);margin-left:2px}.pnote{margin:0;font-size:13px;color:var(--mute)}
+@media(max-width:600px){.prow{grid-template-columns:1fr}}
 @media(max-width:820px){.pf{grid-template-columns:1fr}}
 .pbw{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,24px)}
 .pbh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.pbh h3{font-size:20px;display:flex;gap:10px;align-items:baseline}.pbh small{font-size:14px;font-weight:400;color:var(--mute)}
@@ -491,11 +493,14 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
  <h2>我要提案</h2>
  <p class="lead">業務上有想用 AI 解決的問題？填好按「送出提案」，會存進資訊科的雲端提案清單，下方可以瀏覽所有提案與處理進度。</p>
  <div class="pf">
-  <form id="pform">
-   <label>提案單位<input id="pu" placeholder="例如：森林保護組"></label>
+  <form id="pform" novalidate>
+   <label><span>提案單位<span class="req">*</span></span><input id="pu" placeholder="例如：森林保護組" required autocomplete="organization"></label>
+   <div class="prow"><label><span>提案人<span class="req">*</span></span><input id="pn" placeholder="姓名" required autocomplete="name"></label>
+   <label><span>連絡電話<span class="req">*</span></span><input id="pt" type="tel" placeholder="分機或手機號碼" required autocomplete="tel"></label></div>
    <label>業務類別<select id="pc"><option>森林經營</option><option>自然保育</option><option>森林遊憩</option><option>行政效率</option><option>林地防災</option><option>林產與社區</option><option>其他</option></select></label>
-   <label>想解決的問題<textarea id="pp" placeholder="現在怎麼做、花多少時間、痛點在哪裡"></textarea></label>
-   <label>希望 AI 幫忙做什麼<textarea id="pw" placeholder="例如：自動辨識自動相機照片中的物種並統計"></textarea></label>
+   <label><span>想解決的問題<span class="req">*</span></span><textarea id="pp" placeholder="現在怎麼做、花多少時間、痛點在哪裡"></textarea></label>
+   <label><span>希望 AI 幫忙做什麼<span class="req">*</span></span><textarea id="pw" placeholder="例如：自動辨識自動相機照片中的物種並統計"></textarea></label>
+   <p class="pnote">提案人與連絡電話僅供資訊科聯繫，不會顯示在「瀏覽提案」。</p>
    <input id="php" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
    <button class="btn" id="pbtn">送出提案</button>
    <span id="pmsg" style="color:var(--moss);font-weight:700;min-height:1.5em"></span>
@@ -717,13 +722,14 @@ $('#quick').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 // 提案
 const KEY='forestAiPortal.props';let mine=[];try{mine=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
 const drawM=()=>{$('#mine').innerHTML=mine.length?mine.slice(-5).reverse().map(m=>`<div><b>${esc(m.c)}｜${esc(m.u||'未填單位')}</b><br><small>${esc(m.at)}${m.id?'・'+esc(m.id):'・未上傳'}</small><p style="margin:4px 0 0">${esc(m.w.slice(0,60))}</p></div>`).join(''):'<div style="color:var(--mute)">還沒有提案。</div>'};drawM();
-['pu','pc','pp','pw'].forEach(id=>{try{const v=localStorage.getItem(KEY+'.'+id);if(v)$('#'+id).value=v}catch(e){}$('#'+id).addEventListener('input',()=>{try{localStorage.setItem(KEY+'.'+id,$('#'+id).value)}catch(e){}})});
+['pu','pn','pt','pc','pp','pw'].forEach(id=>{try{const v=localStorage.getItem(KEY+'.'+id);if(v)$('#'+id).value=v}catch(e){}$('#'+id).addEventListener('input',()=>{try{localStorage.setItem(KEY+'.'+id,$('#'+id).value)}catch(e){}})});
 // 雲端提案：PROP_API 填入 Apps Script 網頁應用程式網址（…/exec）
 const PROP_API='https://script.google.com/macros/s/AKfycby_Ifd_jsgdW2c5qnw259Abaxt6-Zy5pgLIBj_E11-Jx8eyjljGUxLNlq9j5BAipgLH/exec';
-$('#pform').addEventListener('submit',async e=>{e.preventDefault();const m={u:$('#pu').value.trim(),c:$('#pc').value,p:$('#pp').value.trim(),w:$('#pw').value.trim()};
- if(!m.p||!m.w){$('#pmsg').textContent='請填寫「想解決的問題」與「希望 AI 幫忙做什麼」。';return}
+$('#pform').addEventListener('submit',async e=>{e.preventDefault();const m={u:$('#pu').value.trim(),n:$('#pn').value.trim(),t:$('#pt').value.trim(),c:$('#pc').value,p:$('#pp').value.trim(),w:$('#pw').value.trim()};
+ const miss=[['u','提案單位'],['n','提案人'],['t','連絡電話'],['p','想解決的問題'],['w','希望 AI 幫忙做什麼']].filter(([k])=>!m[k]).map(([,l])=>'「'+l+'」');
+ if(miss.length){$('#pmsg').textContent='請填寫'+miss.join('、')+'。';return}
  const d=new Date();m.at=`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
- const txt=`【AI 應用提案】\n提案單位：${m.u||'（未填）'}\n業務類別：${m.c}\n想解決的問題：${m.p}\n希望 AI 協助：${m.w}\n提案時間：${m.at}`;
+ const txt=`【AI 應用提案】\n提案單位：${m.u}\n提案人：${m.n}\n連絡電話：${m.t}\n業務類別：${m.c}\n想解決的問題：${m.p}\n希望 AI 協助：${m.w}\n提案時間：${m.at}`;
  const btn=$('#pbtn');btn.disabled=true;btn.textContent='送出中…';let sent=null;
  if(PROP_API){try{const res=await fetch(PROP_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...m,hp:$('#php').value})});const j=await res.json();if(j.ok)sent=j.id||'已送出'}catch(err){}}
  btn.disabled=false;btn.textContent='送出提案';
