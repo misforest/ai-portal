@@ -76,7 +76,7 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
    <h1><span class="ln">瑣事交給 <em>AI</em>，</span><span class="ln">心力留給<em>山林</em>。</span></h1>
    <p class="sub">林保署同仁的 AI 一站通：上線服務、提示詞、應用構想與使用規範，<b>搜一下就到</b>，或直接點下方「我想要…」。</p>
    <div class="hcta"><form class="sbox" id="sform" role="search"><input id="q" type="search" placeholder="想找什麼？試試「造林」「公文」「黑熊」…" aria-label="搜尋入口網"><button>搜尋</button></form><a class="hbtn" href="https://admin.maiagent.ai/login?redirect=/ai/bot" target="_blank" rel="noopener">MaiAgent 平台入口 ↗</a></div>
-   <div class="quick" id="quick"><span class="hot">熱門搜尋</span><button>造林</button><button>質詢</button><button>公文</button><button>會議紀錄</button><button>退休金</button><button>黑熊</button></div>
+   <div class="quick" id="quick"><span class="hot">熱門搜尋</span><button>造林</button><button>質詢</button><button>輿情</button><button>公文</button><button>會議紀錄</button><button>退休金</button><button>黑熊</button></div>
   </div>
  </div>
 </div>
@@ -170,7 +170,7 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
 .act b{font-size:18px;line-height:1.3}.act small{font-size:14px;color:var(--mute);line-height:1.5}
 .act .ex{position:absolute;top:16px;right:16px;font-size:12px;color:var(--mute)}
 .act.hot{background:var(--forest);border-color:var(--forest);color:#fff}.act.hot .ai{background:#ffffff1f;color:var(--sun)}.act.hot small,.act.hot .ex{color:#cfe3d4}
-.svcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:12px}
+.svcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:12px}@media(min-width:900px){.svcs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .sv{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
 .sv:hover{border-color:var(--moss);background:var(--leaf)}
 .sv .ai{margin-bottom:4px;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--leaf);color:var(--moss)}.sv:hover .ai{background:var(--card)}
@@ -445,7 +445,8 @@ const LIVE=[
 const BOTS=[
  {t:'野生動物輸出入案件預檢助理',u:'https://chat.maiagent.ai/web-chats/b8ce88bc-d6f7-4d83-840f-7c2b16a2179d',d:'送件前先預檢野生動物活體、產製品及標本輸出入案件，減少補件往返。',k:'野生動物 輸出入 輸入 輸出 標本 產製品 活體 預檢 保育 申請'},
  {t:'獎勵輔導造林 AI 小幫手',u:'https://chat.maiagent.ai/web-chats/1bd08202-2e40-41db-8e93-a39f7f4830d3',d:'解答獎勵輔導造林相關業務問題，協助承辦與民眾查詢。',k:'造林 獎勵 輔導 獎勵金 植樹 林地'},
- {t:'立委質詢 AI 小幫手',u:'https://chat.maiagent.ai/web-chats/f1ea313d-1781-4de6-a8e5-d3e12b90ddca',d:'協助整理立法委員質詢相關資料，準備答詢內容。',k:'立委 質詢 立法院 答詢 國會'}];
+ {t:'立委質詢 AI 小幫手',u:'https://chat.maiagent.ai/web-chats/f1ea313d-1781-4de6-a8e5-d3e12b90ddca',d:'協助整理立法委員質詢相關資料，準備答詢內容。',k:'立委 質詢 立法院 答詢 國會'},
+ {t:'輿情 AI 小幫手',u:'https://chat.maiagent.ai/web-chats/ac0bd8a8-ebdb-41b6-9ac4-de1bde87a386',d:'協助掌握與本署相關的新聞及社群輿情，整理重點與回應方向。',k:'輿情 新聞 媒體 社群 報導 回應 公關'}];
 const PR=[
  {c:'公文',t:'函稿初稿',p:'你是林業及自然保育署的公文承辦人。請依下列重點，用「主旨、說明、辦法」格式擬一份函稿初稿，語氣正式精簡，主旨不超過 60 字：\n受文者：【機關名稱】\n事由：【要辦的事】\n依據：【法規或來文字號】\n期限：【日期】'},
  {c:'公文',t:'來文摘要與待辦',p:'請閱讀以下來文，用 3 句話摘要重點，再條列：①本署需辦理事項 ②期限 ③可能的承辦組室。\n【貼上已去識別的來文內容】'},
