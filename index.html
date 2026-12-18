@@ -212,6 +212,13 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
 .act b{font-size:18px;line-height:1.3}.act small{font-size:14px;color:var(--mute);line-height:1.5}
 .act .ex{position:absolute;top:16px;right:16px;font-size:12px;color:var(--mute)}
 .act.hot{background:var(--forest);border-color:var(--forest);color:#fff}.act.hot .ai{background:#ffffff1f;color:var(--sun)}.act.hot small,.act.hot .ex{color:#cfe3d4}
+.svw{display:flex;flex-direction:column;min-width:0}.svw>.sv{flex:1}.svw.has>.sv{border-radius:14px 14px 0 0;border-bottom:0}
+.bref{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 12px;background:#fff7e3;border:1px solid #f0d39a;border-radius:10px;margin:4px 0 6px}
+.svw .bref{margin:0;border-radius:0 0 14px 14px;border-color:var(--line);border-top:1px dashed #e6c27a}
+:root[data-theme=dark] .bref{background:#2a2412}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bref{background:#2a2412}}
+.bref small{grid-column:1/-1;font-size:12px;font-weight:700;color:var(--amb)}
+.bref code{font:600 13px/1.45 Consolas,"Noto Sans TC",monospace;color:var(--ink);overflow-wrap:anywhere;user-select:all}
+.bref button{min-height:36px;padding:0 12px;border-radius:8px;border:0;background:var(--forest);color:#fff;font-weight:700;font-size:13px;white-space:nowrap}.bref button.ok{background:var(--moss)}
 .svcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:12px}@media(min-width:900px){.svcs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .sv{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
 .sv:hover{border-color:var(--moss);background:var(--leaf)}
@@ -550,7 +557,7 @@ const LIVE=[
  {t:'公務好好用工具箱',u:'https://misforest.github.io/forest-tools',d:'人事、給與、會議常用的試算與小工具，資料只存在本機。',i:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 13h18"/>',f:['日期期間、均俸、年終獎金、退休金試算','休假・國旅卡、健保・勞保','AF 比對、彩球抽籤、面試計時器、QR Code'],k:'退休金 年終 均俸 休假 國旅卡 健保 勞保 抽籤 計時 QR 日期'},
  {t:'智安領航站',u:'https://misforest.github.io/ai-security-news/',d:'AI × 資安一站式資訊站，每天 8:00 自動更新。',i:'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>',f:['資訊新聞：國內外 AI／資安、iThome 專區','資訊課程與 AI／資安職能證照','最新影片、法規查詢','資安通報（資安院）'],k:'新聞 資安 課程 證照 影片 法規 通報 SOC'}];
 const BOTS=[
- {t:'野生動物輸出入案件預檢助理',u:'https://chat.maiagent.ai/web-chats/b8ce88bc-d6f7-4d83-840f-7c2b16a2179d',d:'送件前先預檢野生動物活體、產製品及標本輸出入案件，減少補件往返。',k:'野生動物 輸出入 輸入 輸出 標本 產製品 活體 預檢 保育 申請'},
+ {t:'野生動物輸出入案件預檢助理',u:'https://chat.maiagent.ai/web-chats/b8ce88bc-d6f7-4d83-840f-7c2b16a2179d',d:'送件前先預檢野生動物活體、產製品及標本輸出入案件，減少補件往返。',ref:{l:'審查資料目錄',p:'N:\\000全署交流區\\A01-保育企劃組\\▼彭奕嘉\\11512_生成式AI應用服務導入案_審查資料'},k:'野生動物 輸出入 輸入 輸出 標本 產製品 活體 預檢 保育 申請'},
  {t:'獎勵輔導造林 AI 小幫手',u:'https://chat.maiagent.ai/web-chats/1bd08202-2e40-41db-8e93-a39f7f4830d3',d:'解答獎勵輔導造林相關業務問題，協助承辦與民眾查詢。',k:'造林 獎勵 輔導 獎勵金 植樹 林地'},
  {t:'立委質詢 AI 小幫手',u:'https://chat.maiagent.ai/web-chats/f1ea313d-1781-4de6-a8e5-d3e12b90ddca',d:'協助整理立法委員質詢相關資料，準備答詢內容。',k:'立委 質詢 立法院 答詢 國會'},
  {t:'輿情 AI 小幫手',u:'https://chat.maiagent.ai/web-chats/ac0bd8a8-ebdb-41b6-9ac4-de1bde87a386',d:'協助掌握與本署相關的新聞及社群輿情，整理重點與回應方向。',k:'輿情 新聞 媒體 社群 報導 回應 公關'}];
@@ -615,7 +622,8 @@ const LR=[
 $('#liveC').innerHTML=LIVE.map(s=>`<article class="svc main"><div class="top">${ico(s.i)}<span class="tag on">● 已上線</span></div><h3>${s.t}</h3><p style="margin:0">${s.d}</p><ul>${s.f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="go" href="${s.u}" target="_blank" rel="noopener">前往 ${s.t} →</a></article>`).join('');
 
 const BI='<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>';
-$('#botN').textContent=BOTS.length+' 個 AI 小幫手';$('#botC').innerHTML=BOTS.map(s=>`<article class="svc main"><div class="top">${ico(BI)}<span class="tag on">● 已上線</span></div><h3>${s.t}</h3><p style="margin:0">${s.d}</p><a class="go" href="${s.u}" target="_blank" rel="noopener">開始對話 →</a></article>`).join('');
+const refBox=s=>s.ref?`<div class="bref"><small>${esc(s.ref.l)}</small><code>${esc(s.ref.p)}</code><button type="button" data-copy="${esc(s.ref.p)}">複製路徑</button></div>`:'';
+$('#botN').textContent=BOTS.length+' 個 AI 小幫手';$('#botC').innerHTML=BOTS.map(s=>`<article class="svc main"><div class="top">${ico(BI)}<span class="tag on">● 已上線</span></div><h3>${s.t}</h3><p style="margin:0">${s.d}</p>${refBox(s)}<a class="go" href="${s.u}" target="_blank" rel="noopener">開始對話 →</a></article>`).join('');
 // 提示詞
 const cats=['全部',...new Set(PR.map(p=>p.c))];let cur='全部';
 const drawP=()=>{$('#ptabs').innerHTML=cats.map(c=>`<button aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join('');
@@ -706,8 +714,8 @@ $('#lr').innerHTML=LR.map(l=>`<a class="lk" href="${l.u}" target="_blank" rel="n
   {id:'prop',t:'提出 AI 需求',d:'寫下業務痛點，交給資訊科',h:'#propose',i:'send'}];
  const ext=' target="_blank" rel="noopener"';
  $('#acts').innerHTML=ACTS.map(a=>`<a class="act${a.hot?' hot':''}" href="${a.h}"${a.x?ext:''} data-rid="a-${a.id}" data-rt="${a.t}"><span class="ai">${sv(IC[a.i])}</span><b>${a.t}</b><small>${a.d}</small>${a.x?'<span class="ex">另開新頁 ↗</span>':''}</a>`).join('');
- const SV=[...BOTS.map(b=>({t:b.t,d:b.d,u:b.u,k:'MaiAgent 小幫手',i:'chat',go:'開始對話 →'})),...LIVE.map(l=>({t:l.t,d:l.d,u:l.u,k:'其他應用',i:l.t==='智安領航站'?'shield':'calc',go:'開啟網站 →'}))];
- $('#svcs').innerHTML=SV.map((x,n)=>`<a class="sv" href="${x.u}"${ext} data-rid="s-${n}" data-rt="${x.t}"><span class="ai">${sv(IC[x.i])}</span><span class="kind">${x.k}</span><b>${x.t}</b><small>${x.d}</small><em>${x.go}</em></a>`).join('');
+ const SV=[...BOTS.map(b=>({t:b.t,d:b.d,u:b.u,ref:b.ref,k:'MaiAgent 小幫手',i:'chat',go:'開始對話 →'})),...LIVE.map(l=>({t:l.t,d:l.d,u:l.u,k:'其他應用',i:l.t==='智安領航站'?'shield':'calc',go:'開啟網站 →'}))];
+ $('#svcs').innerHTML=SV.map((x,n)=>`<div class="svw${x.ref?' has':''}"><a class="sv" href="${x.u}"${ext} data-rid="s-${n}" data-rt="${x.t}"><span class="ai">${sv(IC[x.i])}</span><span class="kind">${x.k}</span><b>${x.t}</b><small>${x.d}</small><em>${x.go}</em></a>${x.ref?refBox(x):''}</div>`).join('');
  const RK2='forestAiPortal.recent';let rc=[];try{rc=JSON.parse(localStorage.getItem(RK2)||'[]')}catch(e){}
  const drawR=()=>{const el=$('#recent');if(!rc.length){el.hidden=true;return}el.hidden=false;
   el.innerHTML='<b>最近使用</b>'+rc.map(r=>{const src=document.querySelector(`[data-rid="${r}"]`);return src?`<a href="${src.getAttribute('href')}"${src.target?ext:''}>${src.dataset.rt}</a>`:''}).join('')+'<button type="button" id="rcClr">清除</button>'};
@@ -728,7 +736,7 @@ const route=()=>{const id=decodeURIComponent(location.hash.slice(1));const el=id
  if(el&&v!=='home'&&!['maiagent','apps','risk','tools','aitools','risk-assess','risk-control','risk-sov'].includes(id))el.scrollIntoView();else if(!(v==='home'&&id==='res'))scrollTo(0,0)};
 addEventListener('hashchange',route);route();
 // 搜尋
-const IDX=[...LIVE.map(s=>({t:s.t,d:s.d+' '+s.f.join(' ')+' '+s.k,h:s.u,w:'其他應用專區',x:1})),...BOTS.map(s=>({t:s.t,d:s.d+' '+s.k+' 小幫手 機器人 AI',h:s.u,w:'MaiAgent 專區',x:1})),{t:'MaiAgent 平台入口',d:'MaiAgent 管理平台 後台 登入 建置 知識庫 小幫手',h:'https://admin.maiagent.ai/login?redirect=/ai/bot',w:'MaiAgent 專區',x:1},{t:'115/12/18 生成式 AI 應用導入說明會',d:'說明會 簡報 資料 共用區 1151218 MaiAgent 申請 帳號 邀請 QR',h:'#evtMai',w:'MaiAgent 專區'},{t:'MaiAgent 平台帳號申請',d:'申請 帳號 註冊 邀請碼 QR Code 說明會',h:'https://admin.maiagent.ai/login?invitationCode=HTTGGB',w:'MaiAgent 專區',x:1},{t:'MaiAgent 諮詢窗口：廖純玉（分機 527）',d:'聯絡 窗口 承辦 分機 527 新增小幫手 知識庫 申請 MaiAgent 廖純玉',h:'#maiagent',w:'MaiAgent 專區'},{t:'小幫手建置與命名規則',d:'知識庫 命名 目錄 檔案 100MB 建置流程 上傳 匯入 駐點工程師 已上傳 測試 回報 幻覺 判斷失誤',h:'#mai-ref',w:'MaiAgent 專區'},{t:'MaiAgent 其他參考資源',d:'共用區 N: 001共用彙整區 林業保育AI業務諮詢平台 知識庫 建置 規範',h:'#mai-ref',w:'MaiAgent 專區'},
+const IDX=[...LIVE.map(s=>({t:s.t,d:s.d+' '+s.f.join(' ')+' '+s.k,h:s.u,w:'其他應用專區',x:1})),...BOTS.map(s=>({t:s.t,d:s.d+' '+s.k+' 小幫手 機器人 AI',h:s.u,w:'MaiAgent 專區',x:1})),{t:'MaiAgent 平台入口',d:'MaiAgent 管理平台 後台 登入 建置 知識庫 小幫手',h:'https://admin.maiagent.ai/login?redirect=/ai/bot',w:'MaiAgent 專區',x:1},{t:'115/12/18 生成式 AI 應用導入說明會',d:'說明會 簡報 資料 共用區 1151218 MaiAgent 申請 帳號 邀請 QR',h:'#evtMai',w:'MaiAgent 專區'},{t:'MaiAgent 平台帳號申請',d:'申請 帳號 註冊 邀請碼 QR Code 說明會',h:'https://admin.maiagent.ai/login?invitationCode=HTTGGB',w:'MaiAgent 專區',x:1},{t:'野生動物輸出入預檢｜審查資料目錄',d:'審查資料 目錄 共用區 野生動物 輸出入 預檢 保育企劃組 11512 生成式AI應用服務導入案',h:'#mai-bots',w:'MaiAgent 專區'},{t:'MaiAgent 諮詢窗口：廖純玉（分機 527）',d:'聯絡 窗口 承辦 分機 527 新增小幫手 知識庫 申請 MaiAgent 廖純玉',h:'#maiagent',w:'MaiAgent 專區'},{t:'小幫手建置與命名規則',d:'知識庫 命名 目錄 檔案 100MB 建置流程 上傳 匯入 駐點工程師 已上傳 測試 回報 幻覺 判斷失誤',h:'#mai-ref',w:'MaiAgent 專區'},{t:'MaiAgent 其他參考資源',d:'共用區 N: 001共用彙整區 林業保育AI業務諮詢平台 知識庫 建置 規範',h:'#mai-ref',w:'MaiAgent 專區'},
  ...PR.map(p=>({t:'範本：'+p.t,d:p.p+' '+p.c+' 提示詞',h:'#prompts',w:'提示詞範本'})),...LIB.map(o=>({t:o.t,d:o.how+' '+o.a.map(a=>AREA[a]).join(' '),h:o.live||'#ideas',w:o.live?'業務 AI 小幫手':'AI 應用產生器',x:!!o.live})),
  {t:'資料可以丟給 AI 嗎？',d:'個資 機密 去識別 紅綠燈',h:'#check',w:'使用紅綠燈'},...LR.map(l=>({t:l.t,d:l.d+' 課程 學習',h:l.u,w:'學習資源',x:1})),{t:'使用規範與須知',d:'規範 指引 法規 公文 民意信箱',h:'#rules',w:'使用規範'}];
 const search=q=>{q=q.trim();const r=$('#res');if(!q){r.classList.remove('show');return}
