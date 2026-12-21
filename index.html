@@ -159,6 +159,22 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
 </style>
 <style>
 .hm{padding-top:clamp(24px,3.5vw,44px)}
+.refwrap{margin:0 0 26px;display:grid;gap:12px}.refwrap .refbox{margin-top:0}
+.rsx{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.rsx>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:14px 80px 14px 18px;min-height:52px;position:relative;font-weight:900;font-size:17px}
+.rsx>summary::-webkit-details-marker{display:none}.rsx>summary small{font-weight:400;font-size:14px;color:var(--mute)}
+.rsx>summary::after{content:"展開";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:700;color:var(--moss);border:1px solid var(--line);border-radius:99px;padding:2px 10px;background:var(--bg)}
+.rsx[open]>summary::after{content:"收合"}.rsx>summary:hover{background:var(--leaf)}
+.rsx>.rsum-home,.rsx>#rsumSrc{padding:0 14px 14px}.rsx .rsum-lead{margin-top:0}
+#maiagent .rsx{margin-top:14px}
+.trn{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}#maiagent .trn{margin-top:14px}
+.trh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 18px}
+.tri{width:50px;height:50px;border-radius:13px;background:var(--forest);color:var(--sun);display:grid;place-items:center}
+.trh small{display:block;font-size:13px;font-weight:700;color:var(--moss)}.trh b{display:block;font-size:17px}.trh div>span{display:block;font-size:14px;color:var(--mute)}
+.tgo{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:11px;background:var(--forest);color:#fff;font-weight:900;text-decoration:none;white-space:nowrap}.tgo:hover{background:var(--moss)}
+.rsx.in{border:0;border-top:1px solid var(--line);border-radius:0}
+.trl{margin:0;padding:0 18px 16px 42px;display:grid;gap:8px;font-size:15px;color:var(--mute)}.trl b{color:var(--ink);margin-right:8px}
+@media(max-width:700px){.trh{grid-template-columns:auto minmax(0,1fr)}.tgo{grid-column:1/-1;justify-content:center}}
 .refbox{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:16px;padding:18px 22px;border-radius:16px;background:#fff7e3;border:2px solid var(--sun)}
 :root[data-theme=dark] .refbox{background:#2a2412}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .refbox{background:#2a2412}}
 .refbox .ri{width:56px;height:56px;border-radius:14px;background:var(--sun);color:#3a2600;display:grid;place-items:center}
@@ -241,11 +257,12 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
   <span class="mb">立即登入 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
  </a>
  <div class="evt" id="evtHome"></div>
+ <div class="refwrap"><div class="refbox"><span class="ri"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></span><div class="rt"><small>小幫手參考資料・本署共用區</small><code id="refPath">N:\001共用彙整區\林業保育AI業務諮詢平台</code><span>在檔案總管網址列貼上路徑即可開啟（限署內網路）</span></div><button type="button" class="rcp" id="refCp">複製路徑</button></div><details class="rsx"><summary><span>講義摘要</span><small>本署小幫手總覽・資料管理結構・建置流程・測試回報</small></summary><div class="rsum-home" id="rsumHome"></div></details><div id="trainHome"></div></div>
  <div class="recent" id="recent" hidden></div>
  <div class="hm-sec">
   <div class="hm-h"><h2>常用服務</h2><span>直接開啟，另開新頁</span></div>
   <div class="svcs" id="svcs"></div>
-  <div class="refbox"><span class="ri"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></span><div class="rt"><small>小幫手參考資料・本署共用區</small><code id="refPath">N:\001共用彙整區\林業保育AI業務諮詢平台</code><span>在檔案總管網址列貼上路徑即可開啟（限署內網路）</span></div><button type="button" class="rcp" id="refCp">複製路徑</button></div><div class="rsum-home" id="rsumHome"></div>
+  
  </div>
  <div class="hm-sec">
   <div class="hm-h"><h2>我想要…</h2><span>點一下就到，不用找選單</span></div>
@@ -302,7 +319,7 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
  <div class="cards" id="botC"></div>
  <h4 class="zt" id="mai-ref"><b>3</b>其他參考資源</h4>
  <p class="reft">請參考本署共用區 <code class="path">N:\001共用彙整區\林業保育AI業務諮詢平台</code></p>
-<div id="rsumSrc">
+<details class="rsx"><summary><span>講義摘要</span><small>本署小幫手總覽・資料管理結構・建置流程・測試回報</small></summary><div id="rsumSrc">
  <p class="rsum-lead">以下摘要自 115/12/18 說明會講義「林業署應用 MaiAgent AI 小幫手」，完整內容與圖例請見共用區資料夾。</p>
  <div class="rsum">
   <article class="rs"><h5><i>A</i>本署 AI 小幫手總覽</h5>
@@ -335,6 +352,22 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
    </ul></article>
  </div>
 </div>
+</details>
+<div id="trainSrc"><div class="trn">
+  <div class="trh"><span class="tri"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9"/></svg></span><div><small>延伸學習</small><b>農業部 114 年 MaiAgent AI 助理教育訓練講義</b><span>從認識 AI 助理到知識庫、API、MCP 與 LINE 串接的完整操作教材</span></div><a class="tgo" href="https://docs.google.com/document/d/1yWF_bEWBsF1t8ctntvqqo_vRSH0oig1csaafPsLJkkM/edit?tab=t.0" target="_blank" rel="noopener">開啟講義 ↗</a></div>
+  <details class="rsx in"><summary><span>課程大綱</span><small>9 個單元</small></summary>
+  <ol class="trl">
+   <li><b>操作提醒與重點筆記</b>講義與練習檔、角色指令設定參考、延伸學習資源</li>
+   <li><b>認識 AI 助理</b>AI 助理能做什麼、平台註冊與登入、開發平台快速上手（建立助理→建立知識庫→上傳文件→設定到助理→關聯對話平台）</li>
+   <li><b>AI 助理建置</b>案例：農業天然災害氣象參數查詢助理</li>
+   <li><b>知識庫建立（網路爬蟲）</b>把網站公開頁面匯入知識庫，例如農業知識入口網</li>
+   <li><b>API 實作與應用</b>串接農業資料開放平臺查詢農產品交易行情，參考農業部資訊司已建置的 API</li>
+   <li><b>MaiAgent 工具製作助理</b>用 AI 協助產生 API 工具設定</li>
+   <li><b>MCP 實作與應用</b>MCP 是 AI 的「能力外掛」；Remote MCP 與 Composio 串接步驟、權限與連線測試提醒</li>
+   <li><b>LINE LIFF 串接</b>在 LINE 內嵌入 AI 助理網頁，LINE Developers 設定</li>
+   <li><b>MaiAgent 與 NotebookLM</b>兩種工具的定位與延伸學習</li>
+  </ol></details>
+ </div></div>
 </div></section>
 
 <section class="band" id="apps" data-v="apps"><div class="in">
@@ -698,7 +731,7 @@ $('#lr').innerHTML=LR.map(l=>`<a class="lk" href="${l.u}" target="_blank" rel="n
  document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=b.dataset.copy,o=b.textContent;
   try{await navigator.clipboard.writeText(t);b.textContent='已複製 ✓';b.classList.add('ok')}catch(err){const c=b.parentElement.querySelector('code');if(c){const rg=document.createRange();rg.selectNodeContents(c);const sl=getSelection();sl.removeAllRanges();sl.addRange(rg)}b.textContent='已選取，請按 Ctrl+C'}
   setTimeout(()=>{b.textContent=o;b.classList.remove('ok')},2200)})}
-{const a=$('#rsumSrc'),b=$('#rsumHome');if(a&&b)b.innerHTML=a.innerHTML}
+{const a=$('#rsumSrc'),b=$('#rsumHome');if(a&&b)b.innerHTML=a.innerHTML;const c=$('#trainSrc'),d=$('#trainHome');if(c&&d)d.innerHTML=c.innerHTML}
 // 首頁：我想要…、常用服務、最近使用
 {const IC={"chat": "<path d=\"M4 5h16v11H9l-5 4z\"/><path d=\"M8 9h8M8 12h5\"/>", "doc": "<path d=\"M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z\"/><path d=\"M14 3v6h6M8 13h8M8 17h5\"/>", "calc": "<rect x=\"5\" y=\"2\" width=\"14\" height=\"20\" rx=\"2\"/><path d=\"M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8\"/>", "shield": "<path d=\"M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z\"/><path d=\"M9 12l2 2 4-4\"/>", "light": "<rect x=\"8\" y=\"2\" width=\"8\" height=\"20\" rx=\"4\"/><circle cx=\"12\" cy=\"7\" r=\"1.5\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\"/><circle cx=\"12\" cy=\"17\" r=\"1.5\"/>", "bulb": "<path d=\"M9 18h6M10 22h4M12 2a7 7 0 00-4 12.7V17h8v-2.3A7 7 0 0012 2z\"/>", "book": "<path d=\"M4 4h6a3 3 0 013 3v14a2 2 0 00-2-2H4zM20 4h-6a3 3 0 00-3 3v14a2 2 0 012-2h7z\"/>", "send": "<path d=\"M22 2L11 13M22 2l-7 20-4-9-9-4z\"/>"};
  const sv=p=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
@@ -736,7 +769,7 @@ const route=()=>{const id=decodeURIComponent(location.hash.slice(1));const el=id
  if(el&&v!=='home'&&!['maiagent','apps','risk','tools','aitools','risk-assess','risk-control','risk-sov'].includes(id))el.scrollIntoView();else if(!(v==='home'&&id==='res'))scrollTo(0,0)};
 addEventListener('hashchange',route);route();
 // 搜尋
-const IDX=[...LIVE.map(s=>({t:s.t,d:s.d+' '+s.f.join(' ')+' '+s.k,h:s.u,w:'其他應用專區',x:1})),...BOTS.map(s=>({t:s.t,d:s.d+' '+s.k+' 小幫手 機器人 AI',h:s.u,w:'MaiAgent 專區',x:1})),{t:'MaiAgent 平台入口',d:'MaiAgent 管理平台 後台 登入 建置 知識庫 小幫手',h:'https://admin.maiagent.ai/login?redirect=/ai/bot',w:'MaiAgent 專區',x:1},{t:'115/12/18 生成式 AI 應用導入說明會',d:'說明會 簡報 資料 共用區 1151218 MaiAgent 申請 帳號 邀請 QR',h:'#evtMai',w:'MaiAgent 專區'},{t:'MaiAgent 平台帳號申請',d:'申請 帳號 註冊 邀請碼 QR Code 說明會',h:'https://admin.maiagent.ai/login?invitationCode=HTTGGB',w:'MaiAgent 專區',x:1},{t:'野生動物輸出入預檢｜審查資料目錄',d:'審查資料 目錄 共用區 野生動物 輸出入 預檢 保育企劃組 11512 生成式AI應用服務導入案',h:'#mai-bots',w:'MaiAgent 專區'},{t:'MaiAgent 諮詢窗口：廖純玉（分機 527）',d:'聯絡 窗口 承辦 分機 527 新增小幫手 知識庫 申請 MaiAgent 廖純玉',h:'#maiagent',w:'MaiAgent 專區'},{t:'小幫手建置與命名規則',d:'知識庫 命名 目錄 檔案 100MB 建置流程 上傳 匯入 駐點工程師 已上傳 測試 回報 幻覺 判斷失誤',h:'#mai-ref',w:'MaiAgent 專區'},{t:'MaiAgent 其他參考資源',d:'共用區 N: 001共用彙整區 林業保育AI業務諮詢平台 知識庫 建置 規範',h:'#mai-ref',w:'MaiAgent 專區'},
+const IDX=[...LIVE.map(s=>({t:s.t,d:s.d+' '+s.f.join(' ')+' '+s.k,h:s.u,w:'其他應用專區',x:1})),...BOTS.map(s=>({t:s.t,d:s.d+' '+s.k+' 小幫手 機器人 AI',h:s.u,w:'MaiAgent 專區',x:1})),{t:'MaiAgent 平台入口',d:'MaiAgent 管理平台 後台 登入 建置 知識庫 小幫手',h:'https://admin.maiagent.ai/login?redirect=/ai/bot',w:'MaiAgent 專區',x:1},{t:'115/12/18 生成式 AI 應用導入說明會',d:'說明會 簡報 資料 共用區 1151218 MaiAgent 申請 帳號 邀請 QR',h:'#evtMai',w:'MaiAgent 專區'},{t:'MaiAgent 平台帳號申請',d:'申請 帳號 註冊 邀請碼 QR Code 說明會',h:'https://admin.maiagent.ai/login?invitationCode=HTTGGB',w:'MaiAgent 專區',x:1},{t:'野生動物輸出入預檢｜審查資料目錄',d:'審查資料 目錄 共用區 野生動物 輸出入 預檢 保育企劃組 11512 生成式AI應用服務導入案',h:'#mai-bots',w:'MaiAgent 專區'},{t:'農業部 114 年 MaiAgent AI 助理教育訓練講義',d:'教育訓練 講義 課程 知識庫 爬蟲 API MCP LINE LIFF NotebookLM 角色指令 教材',h:'https://docs.google.com/document/d/1yWF_bEWBsF1t8ctntvqqo_vRSH0oig1csaafPsLJkkM/edit?tab=t.0',w:'MaiAgent 專區',x:1},{t:'MaiAgent 諮詢窗口：廖純玉（分機 527）',d:'聯絡 窗口 承辦 分機 527 新增小幫手 知識庫 申請 MaiAgent 廖純玉',h:'#maiagent',w:'MaiAgent 專區'},{t:'小幫手建置與命名規則',d:'知識庫 命名 目錄 檔案 100MB 建置流程 上傳 匯入 駐點工程師 已上傳 測試 回報 幻覺 判斷失誤',h:'#mai-ref',w:'MaiAgent 專區'},{t:'MaiAgent 其他參考資源',d:'共用區 N: 001共用彙整區 林業保育AI業務諮詢平台 知識庫 建置 規範',h:'#mai-ref',w:'MaiAgent 專區'},
  ...PR.map(p=>({t:'範本：'+p.t,d:p.p+' '+p.c+' 提示詞',h:'#prompts',w:'提示詞範本'})),...LIB.map(o=>({t:o.t,d:o.how+' '+o.a.map(a=>AREA[a]).join(' '),h:o.live||'#ideas',w:o.live?'業務 AI 小幫手':'AI 應用產生器',x:!!o.live})),
  {t:'資料可以丟給 AI 嗎？',d:'個資 機密 去識別 紅綠燈',h:'#check',w:'使用紅綠燈'},...LR.map(l=>({t:l.t,d:l.d+' 課程 學習',h:l.u,w:'學習資源',x:1})),{t:'使用規範與須知',d:'規範 指引 法規 公文 民意信箱',h:'#rules',w:'使用規範'}];
 const search=q=>{q=q.trim();const r=$('#res');if(!q){r.classList.remove('show');return}
