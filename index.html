@@ -220,6 +220,7 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
 .recf{display:grid;gap:4px;padding:clamp(18px,2.4vw,26px);border-radius:18px;text-decoration:none;color:#fff;background:linear-gradient(120deg,#14532d,#1f6b3d 60%,#2f7d4b);box-shadow:0 10px 26px #14532d33}
 .recf:hover{box-shadow:0 14px 32px #14532d55}.recf .rl{font-size:13px;font-weight:700;color:var(--sun)}.recf b{font-size:clamp(19px,2vw,24px);line-height:1.3}.recf .rd{color:#cfe3d4;font-size:15px;max-width:46em}
 .recf .rgo{justify-self:start;margin-top:8px;display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:12px;background:var(--sun);color:#3a2600;font-weight:900}
+.recsrc{margin:8px 2px 0;font-size:14px;color:var(--mute)}.recsrc a{font-weight:700;overflow-wrap:anywhere}
 .recl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
 .recl a{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;line-height:1.4}.recl a:hover{border-color:var(--moss)}.recl small{font-weight:700;font-size:12px;color:var(--moss)}
 .hz .acts{grid-template-columns:repeat(3,minmax(0,1fr))}@media(min-width:900px){#svcBots{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1100px){#svcBots{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -284,7 +285,7 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
  <div class="svcs two" id="svcApps"></div>
  </section>
  <section class="hz" aria-label="學習專區"><div class="zhd"><span class="zno">3</span><span class="zic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9"/></svg></span><div><h2>學習專區</h2><p>推薦課程與提示詞範本、應用產生器等學習資源</p></div><a href="#study">前往學習專區 →</a></div>
- <a class="recf" href="#rec" data-rid="rec" data-rt="推薦學習資源"><span class="rl">推薦學習資源</span><b>115年AI工具之應用研習｜人事日常 × AI 協作</b><span class="rd">一個交辦案從頭做到尾：設計問卷、分析回覆寫成報告、做成宣導影片，16 則提示詞一鍵複製。</span><span class="rgo">開始學習 →</span></a>
+ <a class="recf" href="#rec" data-rid="rec" data-rt="推薦學習資源"><span class="rl">推薦學習資源</span><b>115年AI工具之應用研習｜人事日常 × AI 協作</b><span class="rd">一個交辦案從頭做到尾：設計問卷、分析回覆寫成報告、做成宣導影片，16 則提示詞一鍵複製。</span><span class="rgo">開始學習 →</span></a><p class="recsrc">原連結來源：<a href="https://ai-share-1151223.web.app/" target="_blank" rel="noopener">https://ai-share-1151223.web.app/ ↗</a></p>
  <div class="recl"><a href="#r-l1"><small>第一堂</small>設計問卷、建立表單</a><a href="#r-l2"><small>第二堂</small>去識別化、找改善方向、做成報告</a><a href="#r-l3"><small>第三堂</small>把措施做成宣導影片</a><a href="#r-prompts"><small>全部提示詞</small>提示詞一覽（16 則）</a></div>
  <h3 class="hz-sub">其他學習資源<small>點一下就到</small></h3>
  <div class="acts" id="acts"></div>
@@ -301,6 +302,10 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
 .zsw a:hover{background:#ffffff24}.zsw a.on{background:#fff;border-color:var(--sun)}.zsw a.on b{color:var(--forest)}.zsw a.on small{color:var(--mute)}
 @media(max-width:600px){.zsw a b{font-size:16px}.zsw a small{display:none}}
 .lrn{--me:#2f6fb0;--ai:#7b4fd6;--both:#0f8a7a;--gate:#c2410c}
+.osrc{display:inline-grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;max-width:100%;margin:2px 0 14px;padding:8px 14px;border-radius:12px;background:var(--leaf);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.osrc:hover{border-color:var(--moss)}.osrc .oi{width:32px;height:32px;border-radius:9px;background:var(--forest);color:#fff;display:grid;place-items:center}
+.osrc small{display:block;font-size:12px;font-weight:700;color:var(--moss)}.osrc b{display:block;font:600 14px/1.4 Consolas,"Noto Sans TC",monospace;overflow-wrap:anywhere}.osrc em{font-style:normal;font-weight:700;color:var(--moss);white-space:nowrap;font-size:14px}
+@media(max-width:600px){.osrc{grid-template-columns:auto minmax(0,1fr)}.osrc em{grid-column:2}}
 .lhero{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px);margin-bottom:26px}
 .lrn .eyebrow{display:inline-block;font-size:14px;font-weight:700;color:var(--moss)}
 .lhero h2{font-size:clamp(26px,3vw,36px);margin:4px 0 8px}.lhero .lead{color:var(--mute);margin:0 0 16px;max-width:52em}
@@ -353,6 +358,7 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
 <div class="lhero">
  <span class="eyebrow">人事日常 × AI 協作</span>
  <h2>115年AI工具之應用研習</h2>
+ <a class="osrc" href="https://ai-share-1151223.web.app/" target="_blank" rel="noopener"><span class="oi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg></span><span><small>原連結來源</small><b>https://ai-share-1151223.web.app/</b></span><em>前往原站 ↗</em></a>
  <p class="lead">一個交辦案從頭做到尾：設計問卷、分析回覆寫成報告、做成宣導影片。這裡整理每一堂的操作步驟、可以直接複製的提示詞，以及各階段做出來的畫面。</p>
  <div class="course">
   <a href="#r-l1"><span>第一堂</span><b>設計問卷、建立表單</b></a>
@@ -363,7 +369,7 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
  <div class="principles"><h3>三條把關原則 <small>AI 做大部分起草，承辦人一定要自己把關</small></h3>
  <ol><li><b>個資不交給 AI</b>交給 AI 的資料，裡面不能有「認得出是誰」的線索。</li><li><b>數字要能回溯</b>AI 說的每個數字，承辦人都要能自己算出來。</li><li><b>內容不超出已確認的事實</b>宣導內容只能講網站或公告上寫的事。</li></ol></div>
  <p class="howto">提示詞旁的「複製」按鈕可以直接複製全文。換成自己的業務時，照提示詞的結構改寫內容即可；每次 AI 做出來的樣子會有點不同，要求的項目都有就好。</p>
- <p class="src">內容來源：<a href="https://ai-share-1151223.web.app/" target="_blank" rel="noopener">115年AI工具之應用研習｜人事日常 × AI 協作 ↗</a>　<span class="imgnote" hidden>此預覽環境無法載入外部圖片與影片，請改用 GitHub 版網站或原站觀看畫面。</span></p>
+ <p class="src">本頁內容移植自「115年AI工具之應用研習｜人事日常 × AI 協作」，以原站為準。　<span class="imgnote" hidden>此預覽環境無法載入外部圖片與影片，請改用 GitHub 版網站或原站觀看畫面。</span></p>
 </div>
 
 <section class="lesson" id="r-l1">
