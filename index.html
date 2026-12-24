@@ -1159,7 +1159,7 @@ $('#lr').innerHTML=LR.map(l=>`<a class="lk" href="${l.u}" target="_blank" rel="n
   b.disabled=true;b.textContent='寄送中…';
   try{const res=await fetch(PROP_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'pw',email:em,hp:$('#pwHp').value})});const j=await res.json();
    if(j.ok)say(`密碼已寄到 ${em}，請到信箱收信（若沒看到請檢查垃圾郵件）。`,'ok');
-   else say(j.err==='domain'?'只能寄到本署信箱（@forest.gov.tw）。':j.err==='wait'?'這個信箱 10 分鐘內已寄過，請先到信箱收信。':j.err==='quota'?'今日寄送已達上限，請明天再試或洽資訊科。':'寄送失敗，請稍後再試或洽資訊科。','no')}
+   else say(j.err==='domain'?'只能寄到本署信箱（@forest.gov.tw）。':j.err==='wait'?'這個信箱 10 分鐘內已寄過，請先到信箱收信。':j.err==='quota'?'今日寄送已達上限，請明天再試或洽資訊科。':'寄送失敗，請稍後再試或洽資訊科。'+(j.detail?`（${j.detail}）`:''),'no')}
   catch(err){say('目前無法連線寄送服務。請改用 GitHub 版網站（https://misforest.github.io/ai-portal/），或洽資訊科。','no')}
   b.disabled=false;b.textContent='寄送密碼'})}
 // 首頁：我想要…、常用服務、最近使用
