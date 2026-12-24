@@ -287,7 +287,7 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
  <div class="svcs two" id="svcApps"></div>
  </section>
  <section class="hz" aria-label="測試專區"><div class="zhd"><span class="zno">3</span><span class="zic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4 19a2 2 0 002 3h12a2 2 0 002-3l-6-10V3"/><path d="M7 15h10"/></svg></span><div><h2>測試專區</h2><p>新 AI 服務導入前，邀請同仁一起試用並回饋</p></div><a href="#testzone">前往測試專區 →</a></div>
- <a class="tzh" href="#moatest" data-rid="moatest" data-rt="AI公文生成測試平台"><span class="tb">徵求驗測</span><b>農業部AI公文生成測試平台</b><span class="td">歡迎同仁協助驗測，並填寫測試紀錄，作為綜整評估本署導入 AI 公文應用參考。</span><span class="tg">查看平台資訊與填報 →</span></a>
+ <a class="tzh" href="#moatest" data-rid="moatest" data-rt="AI公文生成測試平台"><span class="tb">徵求驗測</span><b>農業部AI公文生成測試平台</b><span class="td">歡迎同仁協助驗測，並填寫測試紀錄，作為綜整評估本署導入 AI 公文應用參考。</span><span class="tn">註：測試機暫未提供影像 OCR 辨識功能，待正式機上線即可提供該項功能。</span><span class="tg">查看平台資訊與填報 →</span></a>
  </section>
  <section class="hz" aria-label="學習專區"><div class="zhd"><span class="zno">4</span><span class="zic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9"/></svg></span><div><h2>學習專區</h2><p>推薦課程與提示詞範本、應用產生器等學習資源</p></div><a href="#study">前往學習專區 →</a></div>
  <a class="recf" href="#rec" data-rid="rec" data-rt="推薦學習資源"><span class="rl">推薦學習資源</span><b>115年AI工具之應用研習｜人事日常 × AI 協作</b><span class="rd">一個交辦案從頭做到尾：設計問卷、分析回覆寫成報告、做成宣導影片，16 則提示詞一鍵複製。</span><span class="rgo">開始學習 →</span></a><p class="recsrc">原連結來源：<a href="https://ai-share-1151223.web.app/" target="_blank" rel="noopener">https://ai-share-1151223.web.app/ ↗</a></p>
@@ -365,6 +365,8 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
 .tz-top small{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:#c2410c;border-radius:99px;padding:1px 10px}
 .tz-top h3{font-size:clamp(22px,2.6vw,30px);font-weight:900;margin:4px 0}.tz-top p{margin:0;color:var(--mute)}
 .tz-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;margin-top:22px;align-items:start}
+.tz-note{margin:14px 0 0;padding:10px 14px;border-radius:10px;background:var(--leaf);border-left:4px solid var(--sun);font-size:15px}.tz-note b{margin-right:8px;color:var(--amb)}
+.tzh .tn{font-size:14px;color:var(--amb);font-weight:700}
 .tz-box{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg)}
 .tz-box h4{display:flex;align-items:center;gap:10px;font-size:17px;margin:0 0 12px}.tz-box h4 i{width:26px;height:26px;border-radius:8px;background:var(--sun);color:#3a2600;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:14px}
 .tz-kv{display:grid;grid-template-columns:4.5em minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px dashed var(--line)}.tz-kv:first-of-type{border-top:0}
@@ -386,6 +388,7 @@ a{color:var(--moss)}button,input,select,textarea{font:inherit;font-size:16px;col
  <div class="tz-card" id="moatest" style="margin-top:20px">
   <div class="tz-top"><span class="tz-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>
    <div><small>徵求驗測</small><h3>農業部AI公文生成測試平台</h3><p>歡迎同仁協助驗測，並填寫測試紀錄，作為綜整評估本署導入 AI 公文應用參考。</p></div></div>
+  <p class="tz-note"><b>註記</b>測試機暫未提供影像 OCR 辨識功能，待正式機上線即可提供該項功能。</p>
   <div class="tz-grid">
    <div class="tz-box"><h4><i>1</i>平台資訊</h4>
     <div class="tz-kv"><span>網址</span><a class="u" href="https://moaai.imita.org/" target="_blank" rel="noopener">https://moaai.imita.org/</a><a class="go" href="https://moaai.imita.org/" target="_blank" rel="noopener">開啟平台 ↗</a></div>
